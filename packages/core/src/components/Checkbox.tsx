@@ -13,10 +13,13 @@ export interface BaabCheckboxProps {
 
 export function BaabCheckbox(props: BaabCheckboxProps) {
   const { label, checked, onChange, disabled, required, helperText, error } = props;
+  const controlProps = checked === undefined
+    ? { defaultChecked: false, onChange: (e: any) => onChange?.(e.target.checked) }
+    : { checked, onChange: (e: any) => onChange?.(e.target.checked) };
   return (
     <>
       <FormControlLabel
-        control={<MuiCheckbox checked={checked} onChange={(e) => onChange?.(e.target.checked)} disabled={disabled} required={required} />}
+        control={<MuiCheckbox {...controlProps} disabled={disabled} required={required} />}
         label={label}
       />
       {helperText && <FormHelperText error={error}>{helperText}</FormHelperText>}
