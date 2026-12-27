@@ -1,28 +1,44 @@
 import React, { useState } from "react";
 import ReactDOM from "react-dom/client";
-import { BAABProvider, BaabButton, BaabTextField, BaabSelect, BaabCheckbox, BaabRadioGroup, BaabSwitch, BaabFormField, formatDigits } from "@baab/ui-core";
+import { BAABProvider, useBaab, BaabButton, BaabTextField, BaabSelect, BaabCheckbox, BaabRadioGroup, BaabSwitch, BaabFormField, formatDigits } from "@baab/ui-core";
+
+function Demo() {
+  const { settings, setLocale } = useBaab();
+  return (
+    <div dir={settings.direction} style={{ textAlign: settings.direction === "rtl" ? "right" : "left", padding: 16 }}>
+      <h1>{settings.locale === "fa" ? "پلی‌گراند BAAB UI" : "BAAB UI Playground"}</h1>
+      <button onClick={() => setLocale(settings.locale === "fa" ? "en" : "fa")}>
+        {settings.locale === "fa" ? "English" : "فارسی"}
+      </button>
+      <p>Locale: {settings.locale} / Direction: {settings.direction}</p>
+      <p>ارقام فارسی: {formatDigits(1234567890, "fa")} | English: {formatDigits(1234567890, "en")}</p>
+      <BaabTextField label={settings.locale === "fa" ? "نام" : "Name"} fullWidth />
+      <BaabSelect label={settings.locale === "fa" ? "شهر" : "City"} options={[{label:"تهران",value:"tehran"},{label:"مشهد",value:"mashhad"}]} fullWidth />
+      <BaabCheckbox label={settings.locale === "fa" ? "تایید" : "Agree"} />
+      <BaabRadioGroup options={[{label: settings.locale === "fa" ? "بله" : "Yes", value:"yes"},{label: settings.locale === "fa" ? "خیر" : "No", value:"no"}]} />
+      <BaabSwitch label={settings.locale === "fa" ? "فعال" : "Active"} />
+      <BaabFormField label={settings.locale === "fa" ? "مبلغ" : "Amount"} helperText={formatDigits(12345.67, settings.locale === "fa" ? "fa" : "en")}><BaabTextField /></BaabFormField>
+      <BaabButton>{settings.locale === "fa" ? "ارسال" : "Submit"}</BaabButton>
+    </div>
+  );
+}
 
 function App() {
   const [locale, setLocale] = useState<"fa" | "en">("fa");
   return (
     <BAABProvider locale={locale}>
-      <div style={{ padding: 16 }}>
-        <h1>BAAB UI Playground</h1>
-        <button onClick={() => setLocale(locale === "fa" ? "en" : "fa")}>
-          {locale === "fa" ? "English" : "فارسی"}
-        </button>
-        <p>Locale: {locale}</p>
-        <BaabTextField label="Name" fullWidth />
-        <BaabSelect label="City" options={[{label:"Tehran",value:"tehran"},{label:"Mashhad",value:"mashhad"}]} fullWidth />
-        <BaabCheckbox label="Agree" />
-        <BaabRadioGroup options={[{label:"Yes",value:"yes"},{label:"No",value:"no"}]} />
-        <BaabSwitch label="Active" />
-        <BaabFormField label="Amount" helperText={formatDigits(12345, locale === "fa" ? "fa" : "en")}><BaabTextField /></BaabFormField>
-        <p>{formatDigits(12345, locale === "fa" ? "fa" : "en")}</p>
-        <p>۰۱۲۳۴۵۶۷۸۹ 0123456789</p>
-      </div>
+      <Demo />
     </BAABProvider>
   );
 }
 
-ReactDOM.createRoot(document.getElementById("root")!).render(<App />);
+// allow Demo to switch via provider? Demo uses useBaab setLocale; but App state won't update. Better let provider manage. Remove outer state.
+function App2() {
+  return (
+    <BAABProvider locale="fa">
+      <Demo />
+    </BAABProvider>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")!).render(<App2 />);
