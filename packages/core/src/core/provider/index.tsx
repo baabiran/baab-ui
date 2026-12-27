@@ -1,4 +1,7 @@
 import { createContext, useContext, useState, useEffect, useMemo, type ReactNode } from "react";
+import { CacheProvider } from "@emotion/react";
+import createCache from "@emotion/cache";
+import rtlPlugin from "stylis-plugin-rtl";
 import { ThemeProvider as MuiThemeProvider, CssBaseline } from "../../adapters/mui";
 import { createBaabTheme } from "../theme";
 import { defaultSettings, type LocalizationSettings } from "../localization";
@@ -25,12 +28,23 @@ function normalizeLocale(locale?: string): "fa" | "en" {
   return locale === "en" ? "en" : "fa";
 }
 
+function createEmotionCache(direction: "rtl" | "ltr") {
+  return createCache({
+    key: direction === "rtl" ? "muirtl" : "muiltr",
+    stylisPlugins: direction === "rtl" ? [rtlPlugin] : [],
+  });
+}
+
 export function BAABProvider({ locale = "fa", children }: BAABProviderProps) {
   const initial = normalizeLocale(locale);
   const [settings, setSettings] = useState<LocalizationSettings>(() => defaultSettings(initial));
+  const [cache, setCache] = useState(() => createEmotionCache(defaultSettings(initial).direction));
 
   const setLocale = (next: "fa" | "en") => {
-    setSettings(defaultSettings(normalizeLocale(next)));
+    const normalized = normalizeLocale(next);
+    const nextSettings = defaultSettings(normalized);
+    setSettings(nextSettings);
+    setCache(createEmotionCache(nextSettings.direction));
   };
 
   useEffect(() => {
@@ -49,10 +63,12 @@ export function BAABProvider({ locale = "fa", children }: BAABProviderProps) {
 
   return (
     <BaabContext.Provider value={value}>
-      <MuiThemeProvider theme={theme}>
-        <CssBaseline />
-        {children}
-      </MuiThemeProvider>
+      <CacheProvider value={cache}>
+        <MuiThemeProvider theme={theme}>
+          <CssBaseline />
+          {children}
+        </MuiThemeProvider>
+      </CacheProvider>
     </BaabContext.Provider>
   );
 }

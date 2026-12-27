@@ -9,3 +9,4 @@ export * from "./components/Checkbox";
 export * from "./components/RadioGroup";
 export * from "./components/Switch";
 export * from "./components/FormField";
+export * from "./components/NumberField";
