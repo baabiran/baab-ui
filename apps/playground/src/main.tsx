@@ -1,11 +1,12 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { BAABProvider } from "@baab/ui-core";
+import { BAABProvider, BaabButton, BaabTextField } from "@baab/ui-core";
 
 function App() {
   return (
     <BAABProvider locale="fa">
-      <div>BAAB UI Playground</div>
+      <BaabTextField label="نام" fullWidth />
+      <BaabButton>ارسال</BaabButton>
     </BAABProvider>
   );
 }
