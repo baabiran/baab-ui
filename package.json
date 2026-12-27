@@ -1,0 +1,15 @@
+{
+  "name": "baab-ui",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @baab/ui-core",
+    "test": "npm run test -w @baab/ui-core",
+    "typecheck": "tsc --noEmit -p packages/core/tsconfig.json",
+    "lint": "echo \"no lint configured\""
+  },
+  "devDependencies": {}
+}
