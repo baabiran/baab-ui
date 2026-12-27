@@ -11,7 +11,7 @@ interface BaabContextValue {
   setLocale: (locale: "fa" | "en") => void;
 }
 
-const BaabContext = createContext<BaabContextValue | null>(null);
+export const BaabContext = createContext<BaabContextValue | null>(null);
 
 export function useBaab() {
   const ctx = useContext(BaabContext);
