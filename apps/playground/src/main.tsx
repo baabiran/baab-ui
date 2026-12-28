@@ -1,3 +1,6 @@
+import "@fontsource/vazirmatn/400.css";
+import "@fontsource/vazirmatn/500.css";
+import "@fontsource/vazirmatn/700.css";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BAABProvider, useBaab, BaabButton, BaabTextField, BaabSelect, BaabCheckbox, BaabRadioGroup, BaabSwitch, BaabFormField, BaabNumberField, formatDigits } from "@baab/ui-core";
@@ -6,21 +9,51 @@ function Demo() {
   const { settings, setLocale } = useBaab();
   const [checked, setChecked] = React.useState(false);
   const [amount, setAmount] = React.useState("12345");
+  const isFa = settings.locale === "fa";
   return (
-    <div dir={settings.direction} style={{ textAlign: settings.direction === "rtl" ? "right" : "left", padding: 16 }}>
-      <h1>{settings.locale === "fa" ? "پلی‌گراند BAAB UI" : "BAAB UI Playground"}</h1>
-      <button onClick={() => setLocale(settings.locale === "fa" ? "en" : "fa")}>
-        {settings.locale === "fa" ? "English" : "فارسی"}
-      </button>
-      <p>Locale: {settings.locale} / Direction: {settings.direction}</p>
-      <BaabTextField label={settings.locale === "fa" ? "نام" : "Name"} fullWidth digits="none" />
-      <BaabNumberField label={settings.locale === "fa" ? "مبلغ" : "Amount"} value={amount} onChange={setAmount} fullWidth />
-      <BaabSelect label={settings.locale === "fa" ? "شهر" : "City"} options={[{label:"تهران",value:"tehran"},{label:"مشهد",value:"mashhad"}]} fullWidth />
-      <BaabCheckbox label={settings.locale === "fa" ? "تایید" : "Agree"} checked={checked} onChange={setChecked} />
-      <BaabRadioGroup options={[{label: settings.locale === "fa" ? "بله" : "Yes", value:"yes"},{label: settings.locale === "fa" ? "خیر" : "No", value:"no"}]} />
-      <BaabSwitch label={settings.locale === "fa" ? "فعال" : "Active"} />
-      <p>{formatDigits(1234567890, settings.locale === "fa" ? "fa" : "en")}</p>
-      <BaabButton>{settings.locale === "fa" ? "ارسال" : "Submit"}</BaabButton>
+    <div dir={settings.direction} lang={settings.locale}>
+      <header>
+        <h1>{isFa ? "پلی‌گراند BAAB UI" : "BAAB UI Playground"}</h1>
+        <button onClick={() => setLocale(isFa ? "en" : "fa")}>
+          {isFa ? "English" : "فارسی"}
+        </button>
+        <p>Locale: {settings.locale} &middot; Direction: {settings.direction} &middot; Digits: {settings.digits}</p>
+      </header>
+      <section>
+        <BaabFormField label={isFa ? "نام و نام‌خانوادگی" : "Full name"} fullWidth>
+          <BaabTextField placeholder={isFa ? "نام را وارد کنید" : "Enter your name"} fullWidth />
+        </BaabFormField>
+        <BaabFormField label={isFa ? "مبلغ" : "Amount"} fullWidth>
+          <BaabNumberField value={amount} onChange={setAmount} fullWidth />
+        </BaabFormField>
+        <BaabFormField label={isFa ? "شهر" : "City"} fullWidth>
+          <BaabSelect
+            options={[
+              { label: isFa ? "تهران" : "Tehran", value: "tehran" },
+              { label: isFa ? "مشهد" : "Mashhad", value: "mashhad" },
+              { label: isFa ? "اصفهان" : "Isfahan", value: "isfahan" },
+            ]}
+            fullWidth
+          />
+        </BaabFormField>
+        <div>
+          <BaabCheckbox label={isFa ? "موافقت من می‌کنم" : "I agree to terms"} checked={checked} onChange={setChecked} />
+          <BaabSwitch label={isFa ? "فعال" : "Active"} />
+        </div>
+        <BaabRadioGroup
+          options={[
+            { label: isFa ? "بله" : "Yes", value: "yes" },
+            { label: isFa ? "خیر" : "No", value: "no" },
+          ]}
+        />
+      </section>
+      <section>
+        <h2>{isFa ? "ارقام" : "Digits"}</h2>
+        <p>{formatDigits(1234567890, settings.locale === "fa" ? "fa" : "en")}</p>
+      </section>
+      <footer>
+        <BaabButton>{isFa ? "ارسال" : "Submit"}</BaabButton>
+      </footer>
     </div>
   );
 }
