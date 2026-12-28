@@ -8,6 +8,7 @@ import { BAABProvider, useBaab, BaabButton, BaabTextField, BaabSelect, BaabCheck
 function Demo() {
   const { settings, setLocale } = useBaab();
   const [checked, setChecked] = React.useState(false);
+  const [amount, setAmount] = React.useState<string>("");
   const [city, setCity] = React.useState<string | number>("tehran");
   const isFa = settings.locale === "fa";
   return (
