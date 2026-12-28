@@ -8,6 +8,7 @@ import { BAABProvider, useBaab, BaabButton, BaabTextField, BaabSelect, BaabCheck
 function Demo() {
   const { settings, setLocale } = useBaab();
   const [checked, setChecked] = React.useState(false);
+  const [switchOn, setSwitchOn] = React.useState(false);
   const [amount, setAmount] = React.useState<string>("");
   const [city, setCity] = React.useState<string | number>("tehran");
   const isFa = settings.locale === "fa";
@@ -41,7 +42,7 @@ function Demo() {
         </BaabFormField>
         <div>
           <BaabCheckbox label={isFa ? "موافقت من می‌کنم" : "I agree to terms"} checked={checked} onChange={setChecked} />
-          <BaabSwitch label={isFa ? "فعال" : "Active"} />
+          <BaabSwitch label={isFa ? "فعال" : "Active"} checked={switchOn} onChange={setSwitchOn} />
         </div>
         <BaabRadioGroup
           options={[

@@ -13,7 +13,7 @@ export function BaabSwitch(props: BaabSwitchProps) {
   return (
     <>
       <FormControlLabel
-        control={<MuiSwitch checked={checked} onChange={(e) => onChange?.(e.target.checked)} disabled={disabled} />}
+        control={<MuiSwitch checked={checked} onChange={(_e, newChecked) => onChange?.(newChecked)} disabled={disabled} />}
         label={label}
       />
       {helperText && <FormHelperText>{helperText}</FormHelperText>}

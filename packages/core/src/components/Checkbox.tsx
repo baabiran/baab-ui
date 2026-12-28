@@ -14,8 +14,8 @@ export interface BaabCheckboxProps {
 export function BaabCheckbox(props: BaabCheckboxProps) {
   const { label, checked, onChange, disabled, required, helperText, error } = props;
   const controlProps = checked === undefined
-    ? { defaultChecked: false, onChange: (e: any) => onChange?.(e.target.checked) }
-    : { checked, onChange: (e: any) => onChange?.(e.target.checked) };
+    ? { defaultChecked: false, onChange: (_e: any, newChecked: boolean) => onChange?.(newChecked) }
+    : { checked, onChange: (_e: any, newChecked: boolean) => onChange?.(newChecked) };
   return (
     <>
       <FormControlLabel
