@@ -8,7 +8,7 @@ import { BAABProvider, useBaab, BaabButton, BaabTextField, BaabSelect, BaabCheck
 function Demo() {
   const { settings, setLocale } = useBaab();
   const [checked, setChecked] = React.useState(false);
-  const [amount, setAmount] = React.useState("12345");
+  const [city, setCity] = React.useState<string | number>("tehran");
   const isFa = settings.locale === "fa";
   return (
     <div dir={settings.direction} lang={settings.locale}>
@@ -28,6 +28,8 @@ function Demo() {
         </BaabFormField>
         <BaabFormField label={isFa ? "شهر" : "City"} fullWidth>
           <BaabSelect
+            value={city}
+            onChange={setCity}
             options={[
               { label: isFa ? "تهران" : "Tehran", value: "tehran" },
               { label: isFa ? "مشهد" : "Mashhad", value: "mashhad" },

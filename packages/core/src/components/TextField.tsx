@@ -11,10 +11,11 @@ export interface BaabTextFieldProps extends ComponentProps<typeof MuiTextField> 
 export function BaabTextField(props: BaabTextFieldProps) {
   const ctx = useContext(BaabContext as any) as any;
   const settings = ctx?.settings ?? { locale: "fa", direction: "rtl", digits: "fa", calendar: "jalali" };
-  const { digits = "none", value, onChange, ...rest } = props;
+  const { digits, value, onChange, ...rest } = props;
+  const resolvedDigits = digits ?? (settings.locale === "fa" ? "fa" : "en");
   const displayValue =
-    digits !== "none" && typeof value === "string"
-      ? formatDigits(value, digits === "fa" ? "fa" : settings.locale === "fa" ? "fa" : "en")
+    resolvedDigits !== "none" && typeof value === "string"
+      ? formatDigits(value, resolvedDigits === "fa" ? "fa" : "en")
       : value;
   return <MuiTextField variant="outlined" value={value === undefined ? undefined : displayValue} onChange={onChange} {...rest} />;
 }

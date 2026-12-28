@@ -21,7 +21,7 @@ export function BaabNumberField(props: BaabNumberFieldProps) {
     setRaw(String(props.value ?? ""));
   }, [props.value]);
 
-  const display = settings.locale === "fa" ? formatDigits(raw, "fa") : raw;
+  const display = settings.digits === "fa" ? formatDigits(raw, "fa") : raw;
 
   return (
     <MuiTextField
