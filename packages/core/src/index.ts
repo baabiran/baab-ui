@@ -27,3 +27,8 @@ export * from "./components/Menu.js";
 export * from "./components/SearchField.js";
 export * from "./components/Pagination.js";
 export * from "./components/Progress.js";
+export * from "./components/Autocomplete.js";
+export * from "./components/FileUpload.js";
+export * from "./components/FileList.js";
+export * from "./components/Stepper.js";
+export * from "./components/Accordion.js";

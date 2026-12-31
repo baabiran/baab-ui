@@ -34,3 +34,6 @@ npm install @mui/x-date-pickers@^7 date-fns@^4 date-fns-jalali@^4 @mui/x-data-gr
 import { BaabDatePicker } from "@baab/ui-core/date-picker";
 import { BaabDataGrid } from "@baab/ui-core/data-grid";
 ```
+
+`BaabTimePicker` and `BaabDateRangePicker` come from `@baab/ui-core/date-picker`.
+`BaabTreeView` comes from `@baab/ui-core/tree-view` and needs `@mui/x-tree-view@^7`.
