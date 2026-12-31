@@ -1,20 +1,17 @@
-import { TextField as MuiTextField } from "../adapters/mui";
-import { useContext } from "react";
-import { BaabContext } from "../core/provider";
-import { formatDigits } from "../core/localization";
+import { TextField as MuiTextField } from "../adapters/mui/index.js";
+import { formatDigits } from "../core/localization/index.js";
 import type { ComponentProps } from "react";
 
-export interface BaabTextFieldProps extends ComponentProps<typeof MuiTextField> {
+export type BaabTextFieldProps = ComponentProps<typeof MuiTextField> & {
+  /** Digit style used to display a controlled value. "none" leaves it untouched. */
   digits?: "fa" | "en" | "none";
-}
+};
 
 export function BaabTextField(props: BaabTextFieldProps) {
-  const ctx = useContext(BaabContext as any) as any;
-  const settings = ctx?.settings ?? { locale: "fa", direction: "rtl", digits: "fa", calendar: "jalali" };
-  const { digits = "none", value, onChange, ...rest } = props;
+  const { digits = "none", value, ...rest } = props;
   const displayValue =
-    digits !== "none" && typeof value === "string"
-      ? formatDigits(value, digits === "fa" ? "fa" : settings.locale === "fa" ? "fa" : "en")
+    digits !== "none" && (typeof value === "string" || typeof value === "number")
+      ? formatDigits(value, digits)
       : value;
-  return <MuiTextField variant="outlined" value={value === undefined ? undefined : displayValue} onChange={onChange} {...rest} />;
+  return <MuiTextField variant="outlined" value={displayValue} {...rest} />;
 }

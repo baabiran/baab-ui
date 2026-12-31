@@ -1,4 +1,4 @@
-import { RadioGroup as MuiRadioGroup, FormControlLabel, Radio, FormHelperText } from "../adapters/mui";
+import { RadioGroup as MuiRadioGroup, FormControlLabel, Radio, FormHelperText } from "../adapters/mui/index.js";
 
 export interface BaabRadioOption { label: string; value: string | number; disabled?: boolean; }
 
@@ -17,7 +17,11 @@ export function BaabRadioGroup(props: BaabRadioGroupProps) {
   const { options, value, onChange, row, disabled, required, helperText, error } = props;
   return (
     <>
-      <MuiRadioGroup row={row} value={value ?? ""} onChange={(e) => onChange?.(e.target.value)}>
+      <MuiRadioGroup row={row} value={value ?? ""} onChange={(e) => {
+        // The DOM only yields strings, so return the option's original value.
+        const selected = options.find((o) => String(o.value) === e.target.value);
+        if (selected) onChange?.(selected.value);
+      }}>
         {options.map((o) => (
           <FormControlLabel key={o.value} value={o.value} control={<Radio />} label={o.label} disabled={disabled || o.disabled} />
         ))}

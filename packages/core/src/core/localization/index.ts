@@ -17,8 +17,16 @@ export function defaultSettings(locale: BaabLocale): LocalizationSettings {
 
 export function formatDigits(value: string | number, digits: "fa" | "en"): string {
   const s = String(value);
-  if (digits === "en") return s.replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
-  return s.replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
+  if (digits === "en") return toEnglishDigits(s);
+  return toEnglishDigits(s).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
+}
+
+/** Converts Persian (۰-۹) and Arabic (٠-٩) digits to ASCII digits. */
+export function toEnglishDigits(value: string): string {
+  return value.replace(/[۰-۹٠-٩]/g, (d) => {
+    const code = d.charCodeAt(0);
+    return String(code - (code >= 0x06f0 ? 0x06f0 : 0x0660));
+  });
 }
 
 export function useLocalization(initial: BaabLocale = "fa") {

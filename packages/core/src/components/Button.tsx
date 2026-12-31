@@ -1,4 +1,4 @@
-import { Button as MuiButton } from "../adapters/mui";
+import { Button as MuiButton } from "../adapters/mui/index.js";
 import type { ComponentProps } from "react";
 
 export type BaabButtonProps = ComponentProps<typeof MuiButton>;

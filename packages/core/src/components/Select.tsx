@@ -1,5 +1,5 @@
-import { Select as MuiSelect, MenuItem, FormControl, InputLabel, FormHelperText } from "../adapters/mui";
-import type { ComponentProps } from "react";
+import { Select as MuiSelect, MenuItem, FormControl, InputLabel, FormHelperText } from "../adapters/mui/index.js";
+import { useId } from "react";
 
 export interface BaabSelectOption {
   label: string;
@@ -21,23 +21,30 @@ export interface BaabSelectProps {
 
 export function BaabSelect(props: BaabSelectProps) {
   const { label, options, value, onChange, helperText, error, required, disabled, fullWidth, placeholder } = props;
+  const id = useId();
+  const labelId = `${id}-label`;
+  const helperId = `${id}-helper`;
+  const hasPlaceholder = Boolean(placeholder);
   return (
     <FormControl fullWidth={fullWidth} error={error} required={required} disabled={disabled}>
-      {label && <InputLabel>{label}</InputLabel>}
+      {label && <InputLabel id={labelId} shrink={hasPlaceholder || undefined}>{label}</InputLabel>}
       <MuiSelect
         variant="outlined"
         fullWidth={fullWidth}
         value={value ?? ""}
+        labelId={label ? labelId : undefined}
         label={label}
+        notched={hasPlaceholder && label ? true : undefined}
+        aria-describedby={helperText ? helperId : undefined}
         onChange={(e) => onChange?.(e.target.value as string | number)}
-        displayEmpty
+        displayEmpty={hasPlaceholder}
       >
         {placeholder && <MenuItem value="">{placeholder}</MenuItem>}
         {options.map((opt) => (
           <MenuItem key={opt.value} value={opt.value}>{opt.label}</MenuItem>
         ))}
       </MuiSelect>
-      {helperText && <FormHelperText>{helperText}</FormHelperText>}
+      {helperText && <FormHelperText id={helperId}>{helperText}</FormHelperText>}
     </FormControl>
   );
 }

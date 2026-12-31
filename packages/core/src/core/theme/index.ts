@@ -1,5 +1,5 @@
-import { createTheme } from "../../adapters/mui";
-import { tokens } from "../tokens";
+import { createTheme } from "../../adapters/mui/index.js";
+import { tokens } from "../tokens/index.js";
 
 export function createBaabTheme(locale: "fa" | "en", direction: "rtl" | "ltr") {
   return createTheme({

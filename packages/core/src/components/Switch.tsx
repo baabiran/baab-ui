@@ -1,4 +1,4 @@
-import { Switch as MuiSwitch, FormControlLabel, FormHelperText } from "../adapters/mui";
+import { Switch as MuiSwitch, FormControlLabel, FormHelperText } from "../adapters/mui/index.js";
 
 export interface BaabSwitchProps {
   label?: string;
