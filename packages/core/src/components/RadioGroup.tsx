@@ -5,6 +5,8 @@ export interface BaabRadioOption { label: string; value: string | number; disabl
 export interface BaabRadioGroupProps {
   options: BaabRadioOption[];
   value?: string | number;
+  /** Initial selection when `value` is not provided. */
+  defaultValue?: string | number;
   onChange?: (value: string | number) => void;
   row?: boolean;
   disabled?: boolean;
@@ -14,10 +16,10 @@ export interface BaabRadioGroupProps {
 }
 
 export function BaabRadioGroup(props: BaabRadioGroupProps) {
-  const { options, value, onChange, row, disabled, required, helperText, error } = props;
+  const { options, value, defaultValue, onChange, row, disabled, required, helperText, error } = props;
   return (
     <>
-      <MuiRadioGroup row={row} value={value ?? ""} onChange={(e) => {
+      <MuiRadioGroup row={row} value={value} defaultValue={defaultValue} onChange={(e) => {
         // The DOM only yields strings, so return the option's original value.
         const selected = options.find((o) => String(o.value) === e.target.value);
         if (selected) onChange?.(selected.value);

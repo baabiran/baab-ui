@@ -1,5 +1,5 @@
 import { Select as MuiSelect, MenuItem, FormControl, InputLabel, FormHelperText } from "../adapters/mui/index.js";
-import { useId } from "react";
+import { useId, useState } from "react";
 
 export interface BaabSelectOption {
   label: string;
@@ -10,6 +10,8 @@ export interface BaabSelectProps {
   label?: string;
   options: BaabSelectOption[];
   value?: string | number;
+  /** Initial selection when `value` is not provided. */
+  defaultValue?: string | number;
   onChange?: (value: string | number) => void;
   helperText?: string;
   error?: boolean;
@@ -22,6 +24,8 @@ export interface BaabSelectProps {
 export function BaabSelect(props: BaabSelectProps) {
   const { label, options, value, onChange, helperText, error, required, disabled, fullWidth, placeholder } = props;
   const id = useId();
+  // Keep our own selection when the parent does not control `value`.
+  const [ownValue, setOwnValue] = useState<string | number>(props.defaultValue ?? "");
   const labelId = `${id}-label`;
   const helperId = `${id}-helper`;
   const hasPlaceholder = Boolean(placeholder);
@@ -31,12 +35,16 @@ export function BaabSelect(props: BaabSelectProps) {
       <MuiSelect
         variant="outlined"
         fullWidth={fullWidth}
-        value={value ?? ""}
+        value={value ?? ownValue}
         labelId={label ? labelId : undefined}
         label={label}
         notched={hasPlaceholder && label ? true : undefined}
         aria-describedby={helperText ? helperId : undefined}
-        onChange={(e) => onChange?.(e.target.value as string | number)}
+        onChange={(e) => {
+          const next = e.target.value as string | number;
+          setOwnValue(next);
+          onChange?.(next);
+        }}
         displayEmpty={hasPlaceholder}
       >
         {placeholder && <MenuItem value="">{placeholder}</MenuItem>}
