@@ -1,5 +1,7 @@
 import { DataGrid, type DataGridProps, type GridColDef, type GridValidRowModel } from "@mui/x-data-grid";
-import { faIR } from "@mui/x-data-grid/locales/index.js";
+// The ESM locale files of MUI X cannot be loaded by Node, so use the CommonJS build.
+// @ts-ignore -- no type declarations for this path
+import { faIR } from "@mui/x-data-grid/node/locales/index.js";
 import { useMemo } from "react";
 import { useBaab } from "./core/provider/index.js";
 import { formatDigits } from "./core/localization/index.js";
