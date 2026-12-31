@@ -9,10 +9,12 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./fonts.css": "./fonts.css"
   },
   "files": [
-    "dist"
+    "dist",
+    "fonts.css"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
@@ -20,23 +22,24 @@
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
-    "stylis-plugin-rtl": "^2.1.1",
-    "stylis": "^4.3.0"
+    "@fontsource/vazirmatn": "^5.3.1",
+    "stylis": "^4.3.0",
+    "stylis-plugin-rtl": "^2.1.1"
   },
   "devDependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@mui/material": "^6.0.0",
     "@testing-library/jest-dom": "^6.6.0",
     "@testing-library/react": "^16.0.0",
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.0",
+    "@types/stylis": "^4.2.0",
     "jsdom": "^25.0.0",
-    "typescript": "^7.1.2",
-    "vitest": "^2.1.0",
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.0",
-    "@mui/material": "^6.0.0",
     "react": "^18.0.0 || ^19.0.0",
     "react-dom": "^18.0.0 || ^19.0.0",
-    "@types/stylis": "^4.2.0"
+    "typescript": "^7.1.2",
+    "vitest": "^2.1.0"
   },
   "peerDependencies": {
     "@emotion/react": "^11.14.0",
