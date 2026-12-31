@@ -2,6 +2,7 @@ import { Switch as MuiSwitch, FormControlLabel, FormHelperText } from "../adapte
 
 export interface BaabSwitchProps {
   label?: string;
+  name?: string;
   checked?: boolean;
   onChange?: (checked: boolean) => void;
   disabled?: boolean;
@@ -9,11 +10,11 @@ export interface BaabSwitchProps {
 }
 
 export function BaabSwitch(props: BaabSwitchProps) {
-  const { label, checked, onChange, disabled, helperText } = props;
+  const { label, checked, onChange, disabled, helperText, name } = props;
   return (
     <>
       <FormControlLabel
-        control={<MuiSwitch checked={checked} onChange={(e) => onChange?.(e.target.checked)} disabled={disabled} />}
+        control={<MuiSwitch name={name} checked={checked} onChange={(e) => onChange?.(e.target.checked)} disabled={disabled} />}
         label={label}
       />
       {helperText && <FormHelperText>{helperText}</FormHelperText>}

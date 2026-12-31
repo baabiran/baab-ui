@@ -3,6 +3,7 @@ import type { ComponentProps } from "react";
 
 export interface BaabCheckboxProps {
   label?: string;
+  name?: string;
   checked?: boolean;
   onChange?: (checked: boolean) => void;
   disabled?: boolean;
@@ -12,14 +13,14 @@ export interface BaabCheckboxProps {
 }
 
 export function BaabCheckbox(props: BaabCheckboxProps) {
-  const { label, checked, onChange, disabled, required, helperText, error } = props;
+  const { label, checked, onChange, disabled, required, helperText, error, name } = props;
   const controlProps = checked === undefined
     ? { defaultChecked: false, onChange: (e: any) => onChange?.(e.target.checked) }
     : { checked, onChange: (e: any) => onChange?.(e.target.checked) };
   return (
     <>
       <FormControlLabel
-        control={<MuiCheckbox {...controlProps} disabled={disabled} required={required} />}
+        control={<MuiCheckbox name={name} {...controlProps} disabled={disabled} required={required} />}
         label={label}
       />
       {helperText && <FormHelperText error={error}>{helperText}</FormHelperText>}
