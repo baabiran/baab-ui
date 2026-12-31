@@ -15,5 +15,5 @@ jobs:
       - run: npm run build
       - name: Check that the published entry points load in Node
         working-directory: packages/core
-        run: node -e "Promise.all(['index','date-picker','data-grid'].map(n => import('./dist/' + n + '.js'))).catch(e => { console.error(e); process.exit(1); })"
+        run: node -e "Promise.all(['index','date-picker','data-grid','tree-view'].map(n => import('./dist/' + n + '.js'))).catch(e => { console.error(e); process.exit(1); })"
       - run: npm run build -w baab-ui-playground

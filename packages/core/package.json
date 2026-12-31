@@ -18,6 +18,10 @@
     "./data-grid": {
       "types": "./dist/data-grid.d.ts",
       "default": "./dist/data-grid.js"
+    },
+    "./tree-view": {
+      "types": "./dist/tree-view.d.ts",
+      "default": "./dist/tree-view.js"
     }
   },
   "files": [
@@ -40,6 +44,7 @@
     "@mui/material": "^6.0.0",
     "@mui/x-data-grid": "^7.29.13",
     "@mui/x-date-pickers": "^7.29.4",
+    "@mui/x-tree-view": "^7.29.10",
     "@testing-library/jest-dom": "^6.6.0",
     "@testing-library/react": "^16.0.0",
     "@types/react": "^18.3.0",
@@ -62,7 +67,8 @@
     "date-fns": "^4.0.0",
     "date-fns-jalali": "^4.0.0-0",
     "react": "^18.0.0 || ^19.0.0",
-    "react-dom": "^18.0.0 || ^19.0.0"
+    "react-dom": "^18.0.0 || ^19.0.0",
+    "@mui/x-tree-view": "^7.0.0"
   },
   "peerDependenciesMeta": {
     "@mui/x-date-pickers": {
@@ -75,6 +81,9 @@
       "optional": true
     },
     "date-fns-jalali": {
+      "optional": true
+    },
+    "@mui/x-tree-view": {
       "optional": true
     }
   }

@@ -29,6 +29,11 @@ export function toEnglishDigits(value: string): string {
   });
 }
 
+/** Makes Persian and Arabic spellings of the same text compare equal. */
+export function normalizeSearchText(value: string): string {
+  return toEnglishDigits(value).replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/\u200c/g, " ").toLowerCase().trim();
+}
+
 export function useLocalization(initial: BaabLocale = "fa") {
   const [settings, setSettings] = useState<LocalizationSettings>(defaultSettings(initial));
   const setLocale = useCallback((locale: BaabLocale) => {
