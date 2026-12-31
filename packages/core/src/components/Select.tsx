@@ -8,6 +8,7 @@ export interface BaabSelectOption {
 
 export interface BaabSelectProps {
   label?: string;
+  name?: string;
   options: BaabSelectOption[];
   value?: string | number;
   /** Initial selection when `value` is not provided. */
@@ -22,7 +23,7 @@ export interface BaabSelectProps {
 }
 
 export function BaabSelect(props: BaabSelectProps) {
-  const { label, options, value, onChange, helperText, error, required, disabled, fullWidth, placeholder } = props;
+  const { label, options, value, onChange, helperText, error, required, disabled, fullWidth, placeholder, name } = props;
   const id = useId();
   // Keep our own selection when the parent does not control `value`.
   const [ownValue, setOwnValue] = useState<string | number>(props.defaultValue ?? "");
@@ -34,6 +35,7 @@ export function BaabSelect(props: BaabSelectProps) {
       {label && <InputLabel id={labelId} shrink={hasPlaceholder || undefined}>{label}</InputLabel>}
       <MuiSelect
         variant="outlined"
+        name={name}
         fullWidth={fullWidth}
         value={value ?? ownValue}
         labelId={label ? labelId : undefined}

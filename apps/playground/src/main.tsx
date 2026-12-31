@@ -1,4 +1,5 @@
 import React from "react";
+import { Workflows } from "./workflows";
 import ReactDOM from "react-dom/client";
 import "@baab/ui-core/fonts.css";
 import { BaabDatePicker } from "@baab/ui-core/date-picker";
@@ -48,6 +49,7 @@ function Demo() {
         />
         <BaabLoading size={20} />
       </BaabCard>
+      <Workflows />
       <BaabDataGrid
         rows={[{ id: 1, name: fa ? "علی" : "Ali", score: 18 }, { id: 2, name: fa ? "سارا" : "Sara", score: 20 }]}
         columns={[{ field: "name", headerName: fa ? "نام" : "Name", flex: 1 }, { field: "score", headerName: fa ? "امتیاز" : "Score", type: "number", flex: 1 }]}

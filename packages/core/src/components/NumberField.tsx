@@ -6,6 +6,11 @@ import { formatDigits, toEnglishDigits } from "../core/localization/index.js";
 export interface BaabNumberFieldProps {
   label?: string;
   value?: number | string;
+  defaultValue?: number | string;
+  name?: string;
+  disabled?: boolean;
+  required?: boolean;
+  id?: string;
   onChange?: (value: string) => void;
   helperText?: string;
   error?: boolean;
@@ -14,10 +19,10 @@ export interface BaabNumberFieldProps {
 
 export function BaabNumberField(props: BaabNumberFieldProps) {
   const { settings } = useBaab();
-  const [raw, setRaw] = useState(String(props.value ?? ""));
+  const [raw, setRaw] = useState(String(props.value ?? props.defaultValue ?? ""));
 
   useEffect(() => {
-    setRaw(String(props.value ?? ""));
+    if (props.value !== undefined) setRaw(String(props.value));
   }, [props.value]);
 
   const display = formatDigits(raw, settings.digits);
@@ -35,6 +40,10 @@ export function BaabNumberField(props: BaabNumberFieldProps) {
         setRaw(v);
         props.onChange?.(v);
       }}
+      id={props.id}
+      name={props.name}
+      disabled={props.disabled}
+      required={props.required}
       helperText={props.helperText}
       error={props.error}
       fullWidth={props.fullWidth}

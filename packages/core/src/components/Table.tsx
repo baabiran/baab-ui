@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import {
-  Table as MuiTable, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow,
+  Checkbox, LinearProgress, Table as MuiTable, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow,
 } from "../adapters/mui/index.js";
 import { useBaab } from "../core/provider/index.js";
 import { formatDigits } from "../core/localization/index.js";
@@ -18,11 +18,16 @@ export interface BaabTableProps<Row> {
   /** Rows per page. Omit to show every row without pagination. */
   pageSize?: number;
   emptyText?: ReactNode;
+  loading?: boolean;
+  /** Provide both to show selection checkboxes. */
+  selectedKeys?: (string | number)[];
+  onSelectionChange?: (keys: (string | number)[]) => void;
   "aria-label"?: string;
 }
 
 export function BaabTable<Row>(props: BaabTableProps<Row>) {
-  const { columns, rows, getRowKey, pageSize, emptyText } = props;
+  const { columns, rows, getRowKey, pageSize, emptyText, loading, selectedKeys, onSelectionChange } = props;
+  const selectable = Boolean(selectedKeys && onSelectionChange);
   const { settings } = useBaab();
   const [requestedPage, setPage] = useState(0);
   const digits = (v: string | number) => formatDigits(v, settings.digits);
@@ -41,22 +46,49 @@ export function BaabTable<Row>(props: BaabTableProps<Row>) {
 
   return (
     <>
-      <TableContainer>
+      {loading && <LinearProgress aria-label={settings.locale === "fa" ? "در حال بارگذاری" : "Loading"} />}
+      <TableContainer aria-busy={loading || undefined}>
         <MuiTable aria-label={props["aria-label"]}>
           <TableHead>
             <TableRow>
+              {selectable && (
+                <TableCell padding="checkbox">
+                  <Checkbox
+                    inputProps={{ "aria-label": settings.locale === "fa" ? "انتخاب همه" : "Select all" }}
+                    checked={visible.length > 0 && visible.every((r) => selectedKeys!.includes(getRowKey(r)))}
+                    indeterminate={visible.some((r) => selectedKeys!.includes(getRowKey(r))) && !visible.every((r) => selectedKeys!.includes(getRowKey(r)))}
+                    onChange={(_, checked) => {
+                      const keys = visible.map(getRowKey);
+                      const others = selectedKeys!.filter((k) => !keys.includes(k));
+                      onSelectionChange!(checked ? [...others, ...keys] : others);
+                    }}
+                  />
+                </TableCell>
+              )}
               {columns.map((c) => <TableCell key={c.key} sx={{ textAlign: "start" }}>{c.label}</TableCell>)}
             </TableRow>
           </TableHead>
           <TableBody>
             {visible.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={columns.length} align="center">
-                  {emptyText ?? (settings.locale === "fa" ? "داده‌ای وجود ندارد" : "No data")}
+                <TableCell colSpan={columns.length + (selectable ? 1 : 0)} align="center">
+                  {loading ? null : emptyText ?? (settings.locale === "fa" ? "داده‌ای وجود ندارد" : "No data")}
                 </TableCell>
               </TableRow>
             ) : visible.map((row) => (
-              <TableRow key={getRowKey(row)}>
+              <TableRow key={getRowKey(row)} selected={selectable && selectedKeys!.includes(getRowKey(row))}>
+                {selectable && (
+                  <TableCell padding="checkbox">
+                    <Checkbox
+                      inputProps={{ "aria-label": `${settings.locale === "fa" ? "انتخاب ردیف" : "Select row"} ${getRowKey(row)}` }}
+                      checked={selectedKeys!.includes(getRowKey(row))}
+                      onChange={(_, checked) => {
+                        const key = getRowKey(row);
+                        onSelectionChange!(checked ? [...selectedKeys!, key] : selectedKeys!.filter((k) => k !== key));
+                      }}
+                    />
+                  </TableCell>
+                )}
                 {columns.map((c) => <TableCell key={c.key} sx={{ textAlign: "start" }}>{cell(row, c)}</TableCell>)}
               </TableRow>
             ))}
