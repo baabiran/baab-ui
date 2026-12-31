@@ -1,4 +1,4 @@
-import { FormControl, FormLabel, FormHelperText } from "../adapters/mui";
+import { FormControl, FormLabel, FormHelperText } from "../adapters/mui/index.js";
 import type { ReactNode } from "react";
 
 export interface BaabFormFieldProps {

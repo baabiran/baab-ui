@@ -1,4 +1,4 @@
-import { Checkbox as MuiCheckbox, FormControlLabel, FormHelperText } from "../adapters/mui";
+import { Checkbox as MuiCheckbox, FormControlLabel, FormHelperText } from "../adapters/mui/index.js";
 import type { ComponentProps } from "react";
 
 export interface BaabCheckboxProps {

@@ -1,10 +1,11 @@
-import { createContext, useContext, useState, useEffect, useMemo, type ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, useMemo, useCallback, type ReactNode } from "react";
 import { CacheProvider } from "@emotion/react";
 import createCache from "@emotion/cache";
 import rtlPlugin from "stylis-plugin-rtl";
-import { ThemeProvider as MuiThemeProvider, CssBaseline } from "../../adapters/mui";
-import { createBaabTheme } from "../theme";
-import { defaultSettings, type LocalizationSettings } from "../localization";
+import { prefixer } from "stylis";
+import { ThemeProvider as MuiThemeProvider, CssBaseline } from "../../adapters/mui/index.js";
+import { createBaabTheme } from "../theme/index.js";
+import { defaultSettings, type LocalizationSettings } from "../localization/index.js";
 
 interface BaabContextValue {
   settings: LocalizationSettings;
@@ -31,21 +32,22 @@ function normalizeLocale(locale?: string): "fa" | "en" {
 function createEmotionCache(direction: "rtl" | "ltr") {
   return createCache({
     key: direction === "rtl" ? "muirtl" : "muiltr",
-    stylisPlugins: direction === "rtl" ? [rtlPlugin] : [],
+    stylisPlugins: direction === "rtl" ? [prefixer, rtlPlugin] : [prefixer],
   });
 }
 
 export function BAABProvider({ locale = "fa", children }: BAABProviderProps) {
-  const initial = normalizeLocale(locale);
-  const [settings, setSettings] = useState<LocalizationSettings>(() => defaultSettings(initial));
-  const [cache, setCache] = useState(() => createEmotionCache(defaultSettings(initial).direction));
+  const fromProp = normalizeLocale(locale);
+  const [state, setState] = useState(() => ({ fromProp, current: fromProp }));
 
-  const setLocale = (next: "fa" | "en") => {
-    const normalized = normalizeLocale(next);
-    const nextSettings = defaultSettings(normalized);
-    setSettings(nextSettings);
-    setCache(createEmotionCache(nextSettings.direction));
-  };
+  // Follow the `locale` prop when the parent changes it, while still allowing setLocale.
+  if (state.fromProp !== fromProp) setState({ fromProp, current: fromProp });
+
+  const settings = useMemo(() => defaultSettings(state.current), [state.current]);
+  const cache = useMemo(() => createEmotionCache(settings.direction), [settings.direction]);
+  const setLocale = useCallback((next: "fa" | "en") => {
+    setState((prev) => ({ ...prev, current: normalizeLocale(next) }));
+  }, []);
 
   useEffect(() => {
     const prevLang = document.documentElement.lang;
@@ -58,7 +60,7 @@ export function BAABProvider({ locale = "fa", children }: BAABProviderProps) {
     };
   }, [settings.locale, settings.direction]);
 
-  const value = useMemo<BaabContextValue>(() => ({ settings, setLocale }), [settings]);
+  const value = useMemo<BaabContextValue>(() => ({ settings, setLocale }), [settings, setLocale]);
   const theme = createBaabTheme(settings.locale, settings.direction);
 
   return (

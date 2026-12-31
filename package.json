@@ -11,5 +11,7 @@
     "typecheck": "tsc --noEmit -p packages/core/tsconfig.json",
     "lint": "echo \"no lint configured\""
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
 }
