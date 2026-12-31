@@ -17,3 +17,5 @@ export * from "./components/Table.js";
 export * from "./components/Layout.js";
 export * from "./components/Display.js";
 export * from "./components/Loading.js";
+export * from "./components/Banner.js";
+export * from "./components/ChatMessage.js";

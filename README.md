@@ -21,3 +21,16 @@ import { BAABProvider, BaabCard } from "@baab/ui-core";
   <BaabCard title="سلام">...</BaabCard>
 </BAABProvider>;
 ```
+
+### Date picker and data grid
+
+These are separate entry points with optional dependencies (bundler required):
+
+```bash
+npm install @mui/x-date-pickers@^7 date-fns@^4 date-fns-jalali@^4 @mui/x-data-grid@^7
+```
+
+```tsx
+import { BaabDatePicker } from "@baab/ui-core/date-picker";
+import { BaabDataGrid } from "@baab/ui-core/data-grid";
+```
