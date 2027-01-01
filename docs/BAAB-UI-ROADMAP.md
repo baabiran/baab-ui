@@ -391,3 +391,15 @@ BAAB UI یک کتابخانه عمومی و مستقل React + TypeScript است
 ---
 
 *این سند نقشه راه اجرایی BAAB UI است و باید همراه با وضعیت واقعی repository به‌روزرسانی شود. سند راهبردی مرجع همچنان BAAB_IRAN_MASTER_PLAN.md در مخزن مرکزی است؛ این سند جزئیات اجرایی محصول BAAB UI را مشخص می‌کند.*
+
+
+## BAABUI-003-C — Rich Text Editor foundation
+
+**Implementation status:** source, public export, tests and Playground demo added on `feat/baabui-003-c-rich-text-editor`; awaiting CI and owner review.
+
+- BAAB-owned controlled/uncontrolled HTML contract and extension callback API.
+- Persian/English labels and locale-driven RTL/LTR.
+- Toolbar foundation: inline formatting, headings, lists, blockquote, links, basic table insertion and undo/redo.
+- Paste/programmatic HTML allowlist sanitizer and consumer-owned media insertion callback.
+- No additional runtime dependency; editor engine remains replaceable behind the public contract.
+- Server-side content validation/sanitization, browser E2E and accessibility verification remain release requirements.
