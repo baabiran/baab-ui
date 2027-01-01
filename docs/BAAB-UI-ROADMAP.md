@@ -251,7 +251,7 @@ BAAB UI یک کتابخانه عمومی و مستقل React + TypeScript است
 - اسناد مشارکت، امنیت و استفاده از برند موجود باشند.
 - هیچ وابستگی با مجوز نامشخص یا ناسازگار وارد انتشار نشود.
 
-### P9 — Templateهای تجاری و آمادگی کسب‌وکار
+### P9 — Templateهای تجاری و آمادگی کسب‌وکار (پس از انتشار Core 1.0)
 
 **هدف:** ایجاد مسیر تجاری مستقل، بدون قفل‌کردن قابلیت‌های پایه در نسخه پولی.
 
@@ -282,7 +282,7 @@ BAAB UI یک کتابخانه عمومی و مستقل React + TypeScript است
 - Marketplace عمومی برای فروش و نصب Template و Extensionهای شخص ثالث.
 - BAAB UI Pro و بسته‌های پیشرفته تجاری.
 - کاتالوگ بزرگ Templateهای تخصصی.
-- Rich Text Editor، Chart، Kanban، Scheduler و سایر کامپوننت‌های تخصصی؛ ابتدا باید نیاز واقعی و اولویت آن‌ها ارزیابی شود.
+- CMS backend/runtime، دیتابیس محتوا، tenant isolation، مجوزها، چرخه انتشار و منطق تجاری Page Builder؛ فقط primitives و UI authoring در Core هستند.
 - حذف کامل MUI از implementation runtime و جایگزینی Adapter با پیاده‌سازی کاملاً اختصاصی؛ این کار از MUI-free public API جداست و نیازمند تصمیم/فاز مستقل است.
 - بازنویسی پروژه‌های Vue/Quasar برای مصرف BAAB UI.
 
@@ -320,7 +320,7 @@ BAAB UI یک کتابخانه عمومی و مستقل React + TypeScript است
 
 ### Core 1.0 زمانی تکمیل است که:
 
-- [ ] P0 تا P8 تکمیل و معیارهای پذیرش آن‌ها تأیید شده باشند.
+- [ ] P0 تا P8 و P3.5 تکمیل و معیارهای پذیرش آن‌ها تأیید شده باشند؛ P9 (Template تجاری) پس از Core 1.0 است.
 - [ ] API عمومی BAAB پایدار و مستقل از type/prop/eventهای MUI باشد و مصرف‌کننده هیچ MUI package را مستقیماً نصب یا import نکند.
 - [ ] MUI boundary tests در CI سبز باشند؛ هیچ MUI reference خارج از private adapter allowlist نباشد.
 - [ ] تمام P0/P1های ماتریس و Rich Text Editor، Charts، Kanban و Scheduler برای CMS تکمیل، مستند و در Playground قابل آزمایش باشند.
