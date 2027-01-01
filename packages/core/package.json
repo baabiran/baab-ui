@@ -30,28 +30,29 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:public-api": "node ../../scripts/check-public-api.mjs"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
     "@fontsource/vazirmatn": "^5.3.1",
     "stylis": "^4.3.0",
-    "stylis-plugin-rtl": "^2.1.1"
-  },
-  "devDependencies": {
+    "stylis-plugin-rtl": "^2.1.1",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
     "@mui/material": "^6.0.0",
     "@mui/x-data-grid": "^7.29.13",
     "@mui/x-date-pickers": "^7.29.4",
     "@mui/x-tree-view": "^7.29.10",
+    "date-fns": "^4.4.0",
+    "date-fns-jalali": "^4.4.0"
+  },
+  "devDependencies": {
     "@testing-library/jest-dom": "^6.6.0",
     "@testing-library/react": "^16.0.0",
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.0",
     "@types/stylis": "^4.2.0",
-    "date-fns": "^4.4.0",
-    "date-fns-jalali": "^4.4.0",
     "jsdom": "^31.3.0",
     "react": "^18.0.0 || ^19.0.0",
     "react-dom": "^18.0.0 || ^19.0.0",
@@ -59,32 +60,7 @@
     "vitest": "^5.1.2"
   },
   "peerDependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.0",
-    "@mui/material": "^6.0.0",
-    "@mui/x-data-grid": "^7.0.0",
-    "@mui/x-date-pickers": "^7.0.0",
-    "date-fns": "^4.0.0",
-    "date-fns-jalali": "^4.0.0-0",
     "react": "^18.0.0 || ^19.0.0",
-    "react-dom": "^18.0.0 || ^19.0.0",
-    "@mui/x-tree-view": "^7.0.0"
-  },
-  "peerDependenciesMeta": {
-    "@mui/x-date-pickers": {
-      "optional": true
-    },
-    "@mui/x-data-grid": {
-      "optional": true
-    },
-    "date-fns": {
-      "optional": true
-    },
-    "date-fns-jalali": {
-      "optional": true
-    },
-    "@mui/x-tree-view": {
-      "optional": true
-    }
+    "react-dom": "^18.0.0 || ^19.0.0"
   }
 }
