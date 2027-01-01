@@ -40,3 +40,9 @@ Status is intentionally conservative. "Implemented" means source code exists; it
 - **Release-ready:** all applicable gates, tests, docs and owner review are complete.
 
 No component is marked Release-ready at this audit baseline.
+
+
+## Confirmed version architecture decision
+- **1.0:** MUI/MUI X may remain as private internal runtime dependencies behind the allowlisted adapter. Consumers must not install MUI or see MUI-specific public types, props, events or imports. Internal dependencies are managed by BAAB UI, not exposed as consumer peer dependencies.
+- **2.0:** complete removal of MUI/MUI X from dependencies, source, build and runtime is a planned architectural milestone after 1.0. Public API compatibility should be preserved wherever practical.
+- The 1.0 MUI boundary tests enforce consumer independence and adapter isolation; they must not incorrectly fail merely because the private adapter still uses MUI.
