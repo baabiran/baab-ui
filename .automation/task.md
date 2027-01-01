@@ -1,90 +1,81 @@
-# BAAB Automation Task Queue
+# BAAB UI — Task Queue
 
 ## Queue rules
+- فقط task با وضعیت `READY` قابل اجراست؛ هر بار یک task.
+- هر task روی branch مستقل اجرا و از طریق PR به `master` پیشنهاد شود.
+- روی `master` مستقیماً تغییر ندهید و هیچ PR را خودکار merge نکنید.
+- پس از هر تغییر، تست‌های مرتبط و سپس تست‌های کامل پروژه اجرا شوند.
+- پس از موفقیت تست‌ها، commit و push انجام شود؛ گزارش دقیق در همین مخزن ثبت شود.
+- تست مرورگر توسط مالک پروژه، پس از بررسی PR و تأیید او انجام می‌شود؛ Kilo نباید بدون درخواست مالک dev server اجرا کند.
 
-Only tasks with status `READY` may be executed. Execute one task at a time, in order. Never work directly on `master`. Create a dedicated branch for every task and open a pull request targeting `master`. Never merge a pull request automatically.
+## Completed / partially completed history
 
-## Previous active task
+### BAABUI-001 — Stabilize Persian-first controls and publish Playground
+**Status:** PARTIALLY COMPLETE — do not rerun as a whole.
 
-### AUTO-001 — Design a zero-cost GitHub task runner proof of concept
+**Verified delivered:**
+- Playground تک‌صفحه‌ای روی GitHub Pages منتشر شده است: https://baabiran.github.io/baab-ui/
+- اصلاح ورودی ارقام فارسی در فیلدهای نام و نام خانوادگی ادغام شده است.
+- اصلاحات Checkbox/Switch و رفتارهای فرم که در PRهای قبلی تأیید شده‌اند حفظ شده‌اند.
+- CI و GitHub Pages deployment برای آخرین commit رنگ برند سبز موفق بوده‌اند.
 
-**Status:** BLOCKED  
-**Priority:** P0  
-**Target repository:** baabiran/baab-ui  
-**Execution constraint:** No paid Kilo Cloud, no paid model/API, no external hosting, and no requirement to keep the user's Windows PC powered on for the final hosted workflow.
+**Remaining from the original scope:**
+- ممیزی و enforce کردن MUI public boundary در CI.
+- تکمیل تست‌های رفتاری و consumer fixture در مواردی که هنوز پوشش ندارند.
+- مرورگر و accessibility verification؛ این مرحله با مالک پروژه و پس از تأیید PR انجام می‌شود.
+- تطبیق کامل Component Status و مستندات با کد واقعی.
 
-#### Objective
+این موارد نباید با اجرای مجدد BAABUI-001 انجام شوند؛ آن‌ها به taskهای مستقل و محدودتر منتقل شده‌اند.
 
-Investigate and implement the smallest safe proof of concept for processing repository tasks using GitHub-hosted automation and Kilo CLI, using only genuinely free services/tiers. Do not assume that Kilo CLI can run headlessly in GitHub Actions or that a free model is available; verify both before implementation.
-
-#### Required investigation
-
-1. Inspect current Kilo CLI documentation and installed CLI capabilities relevant to non-interactive/headless execution, authentication, provider/model selection, and GitHub integration.
-2. Determine whether Kilo can be invoked in GitHub Actions without an interactive login and without a paid Kilo Cloud task.
-3. Identify whether a genuinely free model/provider can be called from that environment, including rate limits and data handling.
-4. Check GitHub Actions free-minute/storage limits applicable to this repository's visibility and account type.
-5. If any required step needs a payment method, paid credit, subscription, or unverified secret, stop and document it. Do not trigger paid usage.
-
-#### Implementation scope
-
-Only if the investigation proves a no-cost path:
-- Add a minimal, manually triggered GitHub Actions workflow (`workflow_dispatch`) that reads the active task.
-- Restrict execution to a dedicated task branch and create a pull request; never push to or merge into `master`.
-- Use least-privilege GitHub permissions.
-- Add concurrency protection so only one task runs at a time.
-- Add a hard timeout and bounded retries.
-- Do not expose secrets in logs or task reports.
-- Do not execute arbitrary shell commands embedded in task files without validating them against a strict allowlist.
-- Record run URL, task ID, model/provider, test results, and resulting PR in a report.
-- Keep a human approval gate before any merge.
-
-If no fully free and safe path exists, do not implement a misleading or nonfunctional workflow. Produce a concise report explaining the exact blocker and the cheapest genuinely free alternative.
-
-#### Acceptance criteria
-
-- No Kilo Cloud Agent is started.
-- No paid model/API or paid credits are used.
-- `master` remains unchanged.
-- Every code change is isolated in a task branch and proposed through a PR.
-- Any implemented workflow passes YAML validation and relevant repository checks.
-- The report clearly distinguishes verified capabilities from assumptions.
-
-#### Required final report
-
-Create `.automation/reports/AUTO-001.md` with investigation results and documentation links, exact commands and configuration, free-tier constraints, files changed, tests and results, PR URL and commit SHA if applicable, and an explicit statement whether the workflow is genuinely usable without payment.
-
-Do not start AUTO-002 until AUTO-001 is reviewed and marked DONE.
+### AUTO-001 — Zero-cost unattended task runner
+**Status:** BLOCKED.
+هیچ runner بدون‌نظارت Kilo فعال نیست. تا وقتی مسیر کاملاً رایگان و غیرتعاملی اثبات نشده، workflow اجرایی اضافه نکنید و هیچ سرویس/مدل پولی را فعال نکنید.
 
 ## Active task
 
-### BAABUI-001 — Stabilize Persian-first controls and publish the single-page Playground
-
-**Status:** READY  
-**Priority:** P0  
+### BAABUI-002 — Enforce BAAB-owned public API and isolate MUI
+**Status:** READY
+**Priority:** P0
 **Target repository:** baabiran/baab-ui
+**Roadmap:** P3 in `docs/BAAB-UI-ROADMAP.md`
 
 #### Objective
-Complete the first practical BAAB UI 1.0 verification milestone and make the Playground available as a single-page online reference.
+مصرف‌کننده BAAB UI باید فقط API متعلق به BAAB را ببیند. MUI/MUI X در نسخه 1.0 می‌توانند موتور داخلی باشند، اما نباید در public API، declarationها، Playground یا نیازمندی نصب مصرف‌کننده نشت کنند.
 
 #### Required work
-1. Inspect the current `master` implementation and the existing branch `fix/playground-fa-rtl-inputs`; port only still-valid fixes. Do not overwrite current workflows or regress newer components.
-2. Finish Checkbox, Switch, TextField and NumberField controlled/uncontrolled behavior for Persian and English locales, including typing, pasting, and stable cursor behavior.
-3. Create one cohesive, responsive Playground page with a clear navigation/section structure for Foundation, Forms, Data & Navigation, Date/Time, Files & Conversation, and CMS specialist components. Keep all demos on one page; use anchors/tabs/sections rather than multiple demo routes.
-4. The page must demonstrate `fa`/RTL/Persian digits/Jalali defaults and a live switch to `en`/LTR/Latin digits/Gregorian. Show interaction results and control states, not static screenshots.
-5. Remove MUI-specific props/types/imports from Playground examples. Playground must consume only BAAB public API.
-6. Implement and verify the MUI public-boundary checks described in `docs/BAAB-UI-ROADMAP.md`; private allowlisted adapter imports remain permitted.
-7. Configure GitHub Pages deployment for the Playground. Verify repository Pages settings support GitHub Actions deployment, then provide the actual published URL only after a successful deployment.
-8. Update `docs/COMPONENT-STATUS.md` and README with only verified results and the live URL.
+1. Audit تمام public exports، package entry points، public types و declarationهای تولیدشده.
+2. فهرست‌کردن تمام importهای مستقیم `@mui/*` و تفکیک آن‌ها به private adapter مجاز یا import غیرمجاز.
+3. انتقال importهای غیرمجاز کامپوننت‌ها به private adapterهای allowlisted؛ بدون بازنویسی غیرضروری کامپوننت‌هایی که از قبل مرز درستی دارند.
+4. حذف هرگونه MUI type/prop/event/callback از public API و تعریف قرارداد BAAB-owned معادل.
+5. حذف `sx`، `InputProps` و سایر APIهای اختصاصی MUI از Playground و مثال‌های عمومی و جایگزینی با API عمومی BAAB.
+6. اصلاح package dependencies تا مصرف‌کننده مجبور به نصب یا معرفی MUI به‌عنوان peer dependency نباشد؛ dependency داخلی adapter را BAAB UI مدیریت کند.
+7. افزودن تست‌های CI برای source scan، declaration scan، Playground scan و یک clean consumer fixture.
+8. allowlist باید محدود، مستند و قابل بازبینی باشد؛ تست نباید import خصوصی مجاز adapter را به‌اشتباه ممنوع کند.
+9. مستندکردن یافته‌ها و نتیجه در `docs/COMPONENT-STATUS.md` و گزارش task.
 
-#### Required validation
-- Run `npm ci`, `npm run typecheck`, `npm test`, `npm run build`, and `npm run build -w baab-ui-playground`.
-- Add/retain behavioral tests for Persian/English digits, controlled/uncontrolled checkbox and switch, number parsing, locale switching, and RTL/LTR.
-- Run the GitHub Actions CI and Pages workflow; do not claim browser verification from a build alone.
-- If a browser E2E runner is unavailable, report the limitation and leave browser verification pending for the owner.
+#### Acceptance criteria
+- هیچ MUI symbol/type/prop در declaration یا API عمومی منتشرشده وجود نداشته باشد.
+- فقط فایل‌های private adapter مشخص‌شده اجازه import از `@mui/*` داشته باشند.
+- Playground و مثال‌های عمومی فقط API BAAB را مصرف کنند.
+- یک consumer fixture تمیز بدون نصب یا import مستقیم MUI، typecheck و build شود.
+- تست MUI boundary در CI اجرا شود و در صورت نقض مرز fail کند.
+- `npm run typecheck`, `npm test`, `npm run build` و `npm run build -w baab-ui-playground` موفق باشند.
+- هیچ MUI X Pro/Premium یا وابستگی نیازمند مجوز تجاری اضافه نشود.
+- نتیجه واقعی، محدودیت‌ها، commit SHA و PR در گزارش ثبت شوند.
 
 #### Safety and delivery
-- Use a dedicated branch and PR; never modify master directly or auto-merge.
-- Do not start a dev server unless browser verification is explicitly part of the task and the owner has requested it.
-- Commit and push only after all automated checks pass. Include exact commands, results, commit SHA, PR URL, deployment URL and remaining manual browser checks.
-- Do not start BAABUI-002 until BAABUI-001 is reviewed and approved.
+- branch مستقل بسازید و PR به master باز کنید؛ مستقیم روی master ننویسید.
+- پیش از تغییر، وضعیت فعلی و تست‌های موجود را بررسی کنید.
+- از CSS hack و تغییرات خارج از محدوده خودداری کنید.
+- پس از تست موفق commit و push کنید؛ merge فقط پس از تأیید مالک.
+- تست مرورگر را به‌عنوان انجام‌شده گزارش نکنید؛ آن را برای بررسی مالک باقی بگذارید.
 
+## Next tasks (not yet READY)
+- **BAABUI-003 — Component inventory and CMS specialist component implementation (P3.5).**
+- **BAABUI-004 — Persian/English locale, digits, calendar and RTL/LTR consistency (P4).**
+- **BAABUI-005 — Browser E2E and accessibility verification (P5).**
+- **BAABUI-006 — Developer documentation and independent consumer examples (P6).**
+- **BAABUI-007 — Package, release and dependency/license gates (P7–P8).**
+- **BAABUI-008 — BAAB Dashboard Shell (P10; after Core 1.0 release gates).**
+
+Do not start the next task until the current task's PR is reviewed and approved by the owner.
