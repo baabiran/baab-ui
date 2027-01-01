@@ -7,9 +7,23 @@ describe("BAAB locale and control behavior", () => {
     expect(screen.getByDisplayValue("۱۲۳")).toBeInTheDocument();
   });
 
+  it("converts typed Latin digits to Persian in an uncontrolled fa text field", () => {
+    render(<BAABProvider locale="fa"><BaabTextField label="نام" /></BAABProvider>);
+    const input = screen.getByRole("textbox", { name: "نام" });
+    fireEvent.change(input, { target: { value: "Ali 123" } });
+    expect(input).toHaveValue("Ali ۱۲۳");
+  });
+
   it("uses Latin digits for text input by default in en locale", () => {
     render(<BAABProvider locale="en"><BaabTextField label="Name" value="۱۲۳" /></BAABProvider>);
     expect(screen.getByDisplayValue("123")).toBeInTheDocument();
+  });
+
+  it("converts typed Persian digits to Latin in an uncontrolled en text field", () => {
+    render(<BAABProvider locale="en"><BaabTextField label="Name" /></BAABProvider>);
+    const input = screen.getByRole("textbox", { name: "Name" });
+    fireEvent.change(input, { target: { value: "Ali ۱۲۳" } });
+    expect(input).toHaveValue("Ali 123");
   });
 
   it("keeps email and password values untouched by locale digit formatting", () => {
