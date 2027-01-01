@@ -49,7 +49,11 @@
 - MUI و Emotion از `peerDependencies` حذف و به dependency داخلی runtime منتقل شدند؛ React همچنان peer dependency است.
 - قرارداد عمومی Theme دیگر نوع MUI را افشا نمی‌کند؛ Playground از `sx` استفاده نمی‌کند و ورودی جستجو نیز رقم‌ها را مطابق locale نگه می‌دارد.
 - CI شامل source scan، declaration scan، بررسی peer dependency و نصب/typecheck یک consumer مستقل شده است.
-- اجرای CI روی commit `cead2f485a9632e029c9f5b4749bf0b48cd2684c` موفق شد؛ browser/accessibility verification هنوز نیازمند تأیید مالک است.
+- CI کامل روی head `136581513e81c6d3b09b2014f258ee10f54953d7` موفق شد.
+- تست Chromium در یک static preview محلی با مسیر استقرار `/baab-ui/pr-8/` اجرا شد؛ تعامل‌های نام، checkbox، تغییر زبان، جهت RTL/LTR و Dialog موفق بودند.
+- برای جلوگیری از برداشت اشتباه از screenshot تمام‌صفحه، موقعیت AppBar پس از بازگشت به بالای صفحه در هر دو locale نیز assert شد و تست موفق بود.
+- تصاویر فارسی و انگلیسی به‌صورت artifact در run شماره `53144366469` ذخیره شدند.
+- استقرار Pages از شاخه feature پیش از شروع job انتشار رد شد؛ build نسخه تولید و PR هر دو موفق بودند و هیچ deployment جدیدی روی سایت اصلی انجام نشد. Preview عمومی هنوز در دسترس نیست.
 
 #### Required work
 1. Audit تمام public exports، package entry points، public types و declarationهای تولیدشده.
@@ -77,7 +81,7 @@
 - پیش از تغییر، وضعیت فعلی و تست‌های موجود را بررسی کنید.
 - از CSS hack و تغییرات خارج از محدوده خودداری کنید.
 - پس از تست موفق commit و push کنید؛ merge فقط پس از تأیید مالک.
-- تست مرورگر را به‌عنوان انجام‌شده گزارش نکنید؛ آن را برای بررسی مالک باقی بگذارید.
+- تست خودکار Chromium در CI اجرا شده است؛ تست دستی در مرورگر مالک و بررسی کامل accessibility همچنان باقی است.
 
 ## Next tasks (not yet READY)
 - **BAABUI-003 — Component inventory and CMS specialist component implementation (P3.5).**

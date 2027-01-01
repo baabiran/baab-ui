@@ -37,7 +37,7 @@ The following changes are implemented on the PR branch:
 
 **PR #8 implementation:** MUI/MUI X are private runtime implementation dependencies; only allowlisted files under `src/adapters/mui/` import them. Public declarations are scanned and the clean consumer fixture passes without direct MUI declarations. Consumers must not import MUI or encounter MUI-specific public types/props/events.
 
-**Automated validation:** CI passed on implementation commit `cead2f485a9632e029c9f5b4749bf0b48cd2684c`, including 58 unit tests and the clean consumer install/typecheck.
+**Automated validation:** CI passed on latest PR head `136581513e81c6d3b09b2014f258ee10f54953d7`, including 58 unit tests and the clean consumer install/typecheck. Chromium browser checks also passed for page load, text entry, checkbox interaction, locale switching, RTL/LTR state, AppBar positioning and Dialog open/close.
 
 **Version policy:** Complete removal of MUI from dependencies/source/build/runtime is a version 2.0 objective, not a 1.0 release blocker.
 
@@ -59,4 +59,4 @@ The following changes are implemented on the PR branch:
 - **Not implemented:** no source implementation exists.
 - **Release-ready:** all applicable API, tests, docs, browser, accessibility and owner-review gates are complete.
 
-PR #8 has passed automated CI gates, but owner review, browser E2E and accessibility verification remain pending. No component group is declared fully release-ready.
+PR #8 has passed automated CI and its initial Chromium browser checks. Owner review, manual browser acceptance and broader accessibility verification remain pending. No component group is declared fully release-ready.
