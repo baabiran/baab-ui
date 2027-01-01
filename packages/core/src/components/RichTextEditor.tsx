@@ -23,7 +23,7 @@ export function sanitizeBaabEditorHTML(html: string): string {
   if (typeof DOMParser === "undefined") return "";
   const parsed = new DOMParser().parseFromString(html, "text/html");
   const cleanNode = (node: Node): string => {
-    if (node.nodeType === Node.TEXT_NODE) return node.textContent ?? "";
+    if (node.nodeType === Node.TEXT_NODE) return (node.textContent ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     if (node.nodeType !== Node.ELEMENT_NODE) return "";
     const element = node as HTMLElement;
     const tag = element.tagName;
@@ -36,7 +36,7 @@ export function sanitizeBaabEditorHTML(html: string): string {
       if (!allowedAttributes.has(name) || name.startsWith("on")) continue;
       if (name === "href" || name === "src") {
         const url = safeUrl(attr.value, tag === "IMG");
-        if (url) attrs.push(`${name}="${url.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}"`);
+        if (url) attrs.push(`${name}="${url.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}"`);
       } else if (name === "target" && tag === "A" && attr.value === "_blank") {
         attrs.push('target="_blank"');
       } else if ((name === "colspan" || name === "rowspan") && /^\d{1,2}$/.test(attr.value)) {
