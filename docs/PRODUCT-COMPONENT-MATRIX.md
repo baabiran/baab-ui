@@ -99,7 +99,29 @@ The current source tree contains these component implementations or entry points
 
 The inventory is broader than the first Phase 2 inventory, but does **not** yet cover the CMS specialist components: Rich Text Editor, Charts, Kanban, Scheduler, media library/asset picker, block editor canvas, version history/diff and page outline/inspector.
 
-## 5. MUI boundary audit — baseline findings
+## 5. Implementation sequence and component boundaries
+
+The inventory is delivered in reviewable stages. This is an implementation order, not a claim that all items are already implemented.
+
+| Stage | Scope | Main deliverables | Dependencies / guardrails |
+|---|---|---|---|
+| 003-A | Inventory and scope | Traceability matrix, status classification, API outlines, test/demo plan | No runtime dependency changes; owner review required |
+| 003-B | Media/files | Asset browser, media picker, preview, upload/list states | File bytes, storage, authorization and persistence remain consumer-owned |
+| 003-C | Rich Text Editor | Editor surface, toolbar, formatting, controlled value, extension contract | Sanitization and safe rendering; engine/license review; optional entry point |
+| 003-D | Charts | Chart container and BAAB data/series contract | Accessible summaries; optional engine/dependency |
+| 003-E | Kanban | Board, columns, cards, reorder and keyboard move | Task/status policy and persistence remain product-owned |
+| 003-F | Scheduler | Calendar views, event renderers and interaction callbacks | Timezone, locale and Jalali/Gregorian contracts; no scheduling business rules |
+| 003-G | Page Builder primitives | Registry, canvas, navigator, inspector, viewport, undo/redo | No CMS schema, renderer runtime, publishing or persistence engine in Core |
+
+### Cross-cutting implementation rules
+- Audit existing primitives before adding a second component with overlapping responsibility.
+- Public APIs must be BAAB-owned and must not expose MUI types or props.
+- Heavy engines must be imported through optional entry points so the core entry point stays lean.
+- Dependency decisions require license, maintenance, security, bundle-size, accessibility and RTL review.
+- Every implementation stage includes Persian/English Playground demos, unit/integration tests and honest status updates.
+- Do not introduce commercial Pro/Premium packages without valid license and explicit approval.
+
+## 6. MUI boundary audit — baseline findings
 
 The product owner has confirmed the version strategy: **1.0 keeps MUI/MUI X as a private internal implementation engine; 2.0 targets complete removal of MUI runtime and development dependencies.** For 1.0, the public API and consumer experience must be fully BAAB-owned: consumers must not install, import, type against or configure MUI. MUI is permitted only behind a narrow, replaceable private adapter. This is an explicit staged decision, not an accidental limitation.
 
