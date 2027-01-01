@@ -96,12 +96,12 @@
 **Validation:** CI run #147 passed. Browser acceptance remains an owner task.
 
 ### BAABUI-003-C — Rich Text Editor foundation
-**Status:** IMPLEMENTED ON BRANCH — awaiting CI and owner review.
+**Status:** IMPLEMENTED ON BRANCH — CI green (run #173); awaiting owner review.
 **Branch:** `feat/baabui-003-c-rich-text-editor`
 **Delivered:** `BaabRichTextEditor`, controlled/uncontrolled HTML contract, formatting toolbar, heading/list/blockquote/link/table actions, undo/redo, extension API, safe media insertion callback, allowlist HTML sanitizer, tests, Playground demo and documentation.
 **Boundaries:** no persistence, publishing, permissions, media upload/storage or server-side content trust. Consumer backend must validate/sanitize before storage/rendering.
 **Dependency decision:** no new runtime dependency; keep the BAAB API replaceable.
-**Remaining:** CI, review, then browser/accessibility acceptance after deployment.
+**Remaining:** CI run #173 passed all checks; owner review, then browser/accessibility acceptance after deployment. PR #12: https://github.com/baabiran/baab-ui/pull/12.
 
 ## Next tasks
 - **BAABUI-003-D — Charts.**
