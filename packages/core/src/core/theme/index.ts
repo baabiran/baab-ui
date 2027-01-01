@@ -1,7 +1,6 @@
 import { createTheme } from "../../adapters/mui/index.js";
 // The CommonJS build is the one path both Node ESM and bundlers resolve in MUI v6.
-// @ts-ignore -- no type declarations for this path
-import { faIR } from "@mui/material/node/locale/index.js";
+import { materialFaIR } from "../../adapters/mui/index.js";
 import { tokens } from "../tokens/index.js";
 
 export function createBaabTheme(locale: "fa" | "en", direction: "rtl" | "ltr") {
@@ -35,6 +34,6 @@ export function createBaabTheme(locale: "fa" | "en", direction: "rtl" | "ltr") {
         },
       },
     },
-    locale === "fa" ? faIR : {},
+    locale === "fa" ? materialFaIR : {},
   );
 }

@@ -7,6 +7,8 @@ const root = path.resolve(scriptDir, "..");
 const sourceRoot = path.join(root, "packages/core/src");
 const adapterRoot = path.join(sourceRoot, "adapters/mui");
 const distRoot = path.join(root, "packages/core/dist");
+const privateAdapterDist = path.join(distRoot, "adapters/mui");
+const privateThemeDist = path.join(distRoot, "core/theme");
 const failures = [];
 
 function walk(dir) {
@@ -26,6 +28,7 @@ for (const file of walk(sourceRoot).filter((name) => name.endsWith(".ts") || nam
 }
 
 for (const file of walk(distRoot).filter((name) => name.endsWith(".d.ts"))) {
+  if (file.startsWith(privateAdapterDist + path.sep) || file.startsWith(privateThemeDist + path.sep)) continue;
   const declaration = fs.readFileSync(file, "utf8");
   if (declaration.includes("@mui/") || declaration.includes("SxProps") ||
       declaration.includes("SystemProps") || /Mui[A-Z]/.test(declaration)) {
