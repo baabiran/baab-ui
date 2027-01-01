@@ -42,8 +42,8 @@
 ## Active task
 
 ### BAABUI-003 — Product component inventory and CMS implementation plan
-**Status:** READY — documentation/audit stage active on a dedicated branch.
-**Branch:** `feat/baabui-003-component-inventory-cms-scope`
+**Status:** COMPLETE — inventory and implementation sequence approved by the owner; PR #9 merged.
+**Branch:** `feat/baabui-003-component-inventory-cms-scope` (merged through PR #9)
 **Priority:** P1/P2
 **Target repository:** baabiran/baab-ui
 **Roadmap:** P2.5 and P3.5 in `docs/BAAB-UI-ROADMAP.md`
@@ -51,7 +51,7 @@
 #### Objective
 تبدیل ماتریس محصولات به یک backlog اجرایی دقیق؛ تفکیک کامپوننت‌های موجود، ناقص، فاقد پیاده‌سازی و نیازمند تأیید؛ سپس تعیین ترتیب توسعه قابلیت‌های CMS بدون افزودن وابستگی سنگین یا تجاریِ بررسی‌نشده.
 
-#### Stage 003-A — Inventory and scope (current)
+#### Stage 003-A — Inventory and scope (COMPLETE)
 - تطبیق نیازهای BAAB ONE، Pharmacy Platform و CMS با کد و Component Status.
 - تفکیک «source موجود» از «رفتار تست‌شده» و «release-ready».
 - تعیین شکاف‌های P0/P1 و قابلیت‌های تخصصی CMS.
@@ -87,8 +87,8 @@
 - Run relevant repository checks after documentation changes.
 - Wait for owner review before merging or starting the next implementation branch.
 
-## Next tasks (not yet READY)
-- **BAABUI-003-B — Media library and asset browser primitives.**
+## Active implementation task\n\n### BAABUI-003-B — Media library and asset browser primitives\n**Status:** IN PROGRESS — dedicated branch `feat/baabui-003-b-media-library`.\n**Delivered in this branch:** `BaabAssetBrowser`, `BaabMediaPicker`, `BaabMediaPreview`, public exports, initial preview tests and Playground demo.\n**Boundaries:** asset metadata and storage/upload/authorization/persistence are consumer-owned; crop/focal-point editing remains deferred.\n**Remaining before PR:** run typecheck, unit tests, package build, Playground build and MUI public API checks; fix any failures; update final status and open PR.\n\n## Next tasks (not yet READY)
+- **BAABUI-003-B — Media library and asset browser primitives.** (active; see above)
 - **BAABUI-003-C — Rich Text Editor foundation.**
 - **BAABUI-003-D — Charts.**
 - **BAABUI-003-E — Kanban.**
@@ -100,4 +100,4 @@
 - **BAABUI-007 — Package, release and dependency/license gates.**
 - **BAABUI-008 — BAAB Dashboard Shell.**
 
-Do not start implementation subtask B until Stage 003-A inventory/scope PR is reviewed and approved by the owner.
+Stage 003-A was approved by the owner and merged in PR #9. Continue with the active 003-B branch; do not start 003-C until 003-B has been reviewed and accepted.
