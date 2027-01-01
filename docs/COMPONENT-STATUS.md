@@ -6,12 +6,12 @@ This document distinguishes source implementation from verified behavior and rel
 
 | Area | Current status | Remaining verification |
 |---|---|---|
-| Foundation: Provider, Theme, Tokens, Localization | Implemented | Full API and cross-component behavior audit |
-| Forms P0: Button, TextField, NumberField, Textarea, Select, Checkbox, RadioGroup, Switch, FormField, Form | Source implementations exist | BAAB-owned public API audit, behavioral coverage and browser/accessibility verification |
-| Display/layout P0: Card, Display, Layout, List, Loading, Progress, Banner, Snackbar | Source implementations exist | API, responsive and accessibility audit |
-| Navigation/data P1: Table, Pagination, DataGrid, TreeView, Autocomplete, Menu, Tabs, Stepper, Accordion | Source implementations exist | MUI leakage, interaction and workflow verification |
+| Foundation: Provider, Theme, Tokens, Localization | Implemented; BAAB-owned theme contract and public API boundary CI passed | Cross-component behavior, browser and accessibility verification |
+| Forms P0: Button, TextField, NumberField, Textarea, Select, Checkbox, RadioGroup, Switch, FormField, Form | Source implementations exist; public props are BAAB-owned and CI-checked | Full behavioral coverage and browser/accessibility verification |
+| Display/layout P0: Card, Display, Layout, List, Loading, Progress, Banner, Snackbar | Source implementations exist; public props are BAAB-owned and CI-checked | Responsive behavior and accessibility audit |
+| Navigation/data P1: Table, Pagination, DataGrid, TreeView, Autocomplete, Menu, Tabs, Stepper, Accordion | Source implementations exist; public API boundary and clean consumer checks passed | Interaction and workflow verification |
 | Files/chat P1: FileUpload, FileList, ChatMessage | Source implementations exist | Public API, upload/chat workflows and browser verification |
-| Date/time P1: DatePicker, TimePicker, DateRangePicker | Source implementations exist | MUI X isolation, Jalali/Gregorian behavior and serialization audit |
+| Date/time P1: DatePicker, TimePicker, DateRangePicker | MUI X is isolated in private adapters; BAAB-owned props are CI-checked | Jalali/Gregorian behavior and serialization audit |
 | CMS authoring P2: Rich Text Editor, Charts, Kanban, Scheduler | Not implemented | Required for planned 1.0 scope |
 | CMS builder P2: Block canvas/registry, navigator, inspector, responsive preview, undo/redo | Not implemented | Required UI primitives for planned 1.0 scope |
 | CMS media P1: Media picker, asset browser, image/video preview, crop/focal point | Not implemented | Confirm final scope against CMS workflows |
@@ -24,9 +24,9 @@ This document distinguishes source implementation from verified behavior and rel
 - The latest green-brand commit `040a0d181f34c7c22ef7f7e48f4e46e9ca920f2a` passed CI and GitHub Pages deployment.
 - Online publication/build success does not constitute owner browser acceptance or full accessibility verification.
 
-## MUI boundary — current known gaps
+## MUI boundary — PR #8 implementation status
 
-The current audit baseline identified the following issues; re-check each against current master before changing code:
+The following changes are implemented on the PR branch:
 
 - `packages/core/src/adapters/mui/index.ts` now exports an explicit allowlist rather than the full `@mui/material` surface.
 - MUI Material and MUI X are now private runtime dependencies of BAAB UI; consumers no longer declare them as peer dependencies.
@@ -36,6 +36,8 @@ The current audit baseline identified the following issues; re-check each agains
 - PR #8 adds automated source/declaration/peer-dependency checks and a clean consumer install + TypeScript fixture; CI passed on commit `cead2f485a9632e029c9f5b4749bf0b48cd2684c`.
 
 **PR #8 implementation:** MUI/MUI X are private runtime implementation dependencies; only allowlisted files under `src/adapters/mui/` import them. Public declarations are scanned and the clean consumer fixture passes without direct MUI declarations. Consumers must not import MUI or encounter MUI-specific public types/props/events.
+
+**Automated validation:** CI passed on implementation commit `cead2f485a9632e029c9f5b4749bf0b48cd2684c`, including 58 unit tests and the clean consumer install/typecheck. The documentation follow-up commit is `b178178d235ed5cdaac73236fb3e0bc80e532665`.
 
 **Version policy:** Complete removal of MUI from dependencies/source/build/runtime is a version 2.0 objective, not a 1.0 release blocker.
 

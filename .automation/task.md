@@ -20,8 +20,7 @@
 - CI و GitHub Pages deployment برای آخرین commit رنگ برند سبز موفق بوده‌اند.
 
 **Remaining from the original scope:**
-- ممیزی و enforce کردن MUI public boundary در CI.
-- تکمیل تست‌های رفتاری و consumer fixture در مواردی که هنوز پوشش ندارند.
+- تکمیل تست‌های رفتاری خارج از پوشش فعلی و مرورگر/accessibility verification.
 - مرورگر و accessibility verification؛ این مرحله با مالک پروژه و پس از تأیید PR انجام می‌شود.
 - تطبیق کامل Component Status و مستندات با کد واقعی.
 
