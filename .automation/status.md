@@ -2,7 +2,7 @@
 
 - **System status:** MANUAL TASK QUEUE — no unattended Kilo runner
 - **Active task:** BAABUI-003-B — media library and asset browser primitives
-- **Task status:** IN PROGRESS / implementation and validation
+- **Task status:** IMPLEMENTED / PR #10 open for owner review; CI green
 - **Execution mode:** Direct repository implementation; Kilo is not used
 - **Paid Kilo Cloud:** Prohibited
 - **Paid model/API:** Prohibited
@@ -12,7 +12,7 @@
 - **Previous task:** BAABUI-002 — COMPLETE
 - **BAABUI-002 PR:** https://github.com/baabiran/baab-ui/pull/8
 - **BAABUI-002 merge commit:** `493110482632f00b1969b41ceb33224a0f6aa99f`
-- **Next action:** Complete automated validation for media components, update the Playground and open a reviewable PR. Do not merge without owner approval.
+- **Next action:** Owner reviews PR #10; browser acceptance follows deployment after approval. Do not merge without owner approval.
 
 ## Verified master baseline
 - Production Playground: https://baabiran.github.io/baab-ui/
