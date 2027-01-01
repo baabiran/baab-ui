@@ -31,7 +31,9 @@ function Demo() {
         {settings.locale === "fa" ? "English" : "فارسی"}
       </button>
       <p>Locale: {settings.locale} / Direction: {settings.direction}</p>
-      <BaabTextField label={settings.locale === "fa" ? "نام" : "Name"} fullWidth digits="none" />
+      {/* Use locale defaults: Persian digits in fa, Latin digits in en. */}
+      <BaabTextField label={settings.locale === "fa" ? "نام" : "Name"} fullWidth />
+      <BaabTextField label={settings.locale === "fa" ? "نام خانوادگی" : "Last name"} fullWidth />
       <BaabNumberField label={settings.locale === "fa" ? "مبلغ" : "Amount"} value={amount} onChange={setAmount} fullWidth />
       <BaabSelect label={settings.locale === "fa" ? "شهر" : "City"} options={[{label:"تهران",value:"tehran"},{label:"مشهد",value:"mashhad"}]} fullWidth />
       <BaabDatePicker label={fa ? "تاریخ" : "Date"} />
