@@ -31,7 +31,6 @@ function Demo() {
         {settings.locale === "fa" ? "English" : "فارسی"}
       </button>
       <p>Locale: {settings.locale} / Direction: {settings.direction}</p>
-      {/* Use locale defaults: Persian digits in fa, Latin digits in en. */}
       <BaabTextField label={settings.locale === "fa" ? "نام" : "Name"} fullWidth />
       <BaabTextField label={settings.locale === "fa" ? "نام خانوادگی" : "Last name"} fullWidth />
       <BaabNumberField label={settings.locale === "fa" ? "مبلغ" : "Amount"} value={amount} onChange={setAmount} fullWidth />
@@ -41,8 +40,8 @@ function Demo() {
       <BaabRadioGroup options={[{label: settings.locale === "fa" ? "بله" : "Yes", value:"yes"},{label: settings.locale === "fa" ? "خیر" : "No", value:"no"}]} />
       <BaabSwitch label={settings.locale === "fa" ? "فعال" : "Active"} />
       <p>{formatDigits(1234567890, settings.locale === "fa" ? "fa" : "en")}</p>
-      <BaabButton sx={{ alignSelf: "flex-start" }}>{settings.locale === "fa" ? "ارسال" : "Submit"}</BaabButton>
-      <BaabCard title={fa ? "فروش" : "Sales"} sx={{ my: 2 }} actions={<BaabButton onClick={() => setOpen(true)}>{fa ? "جزئیات" : "Details"}</BaabButton>}>
+      <BaabButton style={{ alignSelf: "flex-start" }}>{settings.locale === "fa" ? "ارسال" : "Submit"}</BaabButton>
+      <BaabCard title={fa ? "فروش" : "Sales"} style={{ marginBlock: 16 }} actions={<BaabButton onClick={() => setOpen(true)}>{fa ? "جزئیات" : "Details"}</BaabButton>}>
         <BaabTooltip title={fa ? "راهنما" : "Help"}><span><BaabChip label={fa ? "جدید" : "New"} /></span></BaabTooltip>
         <BaabTable
           pageSize={2}
@@ -71,11 +70,7 @@ function Demo() {
 }
 
 function App() {
-  return (
-    <BAABProvider locale="fa">
-      <Demo />
-    </BAABProvider>
-  );
+  return <BAABProvider locale="fa"><Demo /></BAABProvider>;
 }
 
 ReactDOM.createRoot(document.getElementById("root")!).render(<App />);

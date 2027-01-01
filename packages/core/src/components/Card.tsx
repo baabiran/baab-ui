@@ -1,11 +1,11 @@
-import { Card as MuiCard, CardHeader, CardContent, CardActions, type CardProps } from "../adapters/mui/index.js";
-import type { ReactNode } from "react";
+import { Card as MuiCard, CardHeader, CardContent, CardActions } from "../adapters/mui/index.js";
+import type { HTMLAttributes, ReactNode } from "react";
 
-export type BaabCardProps = Omit<CardProps, "title"> & {
+export interface BaabCardProps extends HTMLAttributes<HTMLDivElement> {
   title?: ReactNode;
   subtitle?: ReactNode;
   actions?: ReactNode;
-};
+}
 
 export function BaabCard({ title, subtitle, actions, children, ...rest }: BaabCardProps) {
   return (

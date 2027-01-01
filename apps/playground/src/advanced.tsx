@@ -16,7 +16,7 @@ export function Advanced() {
     <BaabCard title={fa ? "ابزارهای پیشرفته" : "Advanced"}>
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         <BaabStepper activeStep={step} steps={steps.map((label) => ({ label }))} />
-        <BaabButton sx={{ alignSelf: "flex-start" }} onClick={() => setStep((s) => (s + 1) % 4)}>
+        <BaabButton style={{ alignSelf: "flex-start" }} onClick={() => setStep((s) => (s + 1) % 4)}>
           {fa ? "مرحله بعد" : "Next step"}
         </BaabButton>
         <BaabAutocomplete label={fa ? "استان" : "Province"} options={[
