@@ -70,6 +70,8 @@ BAAB UI یک کتابخانه عمومی و مستقل React + TypeScript است
 - [x] ثبت ماتریس نیاز محصولات و کامپوننت‌ها در `docs/PRODUCT-COMPONENT-MATRIX.md`.
 - [x] افزودن Rich Text Editor، Charts، Kanban و Scheduler به محدوده نسخه 1.0 برای نیازهای CMS.
 - [ ] بازبینی ماتریس در Playground و تأیید دامنه هر کامپوننت پیش از پیاده‌سازی تخصصی.
+- [ ] تفکیک source موجود از رفتار تست‌شده و release-ready در `docs/COMPONENT-STATUS.md`.
+- [ ] تصویب ترتیب توسعه مرحله‌ای 003-A تا 003-G و مرزبندی Core در برابر منطق محصول.
 - [ ] ثبت وضعیت واقعی هر کامپوننت در `docs/COMPONENT-STATUS.md`؛ وجود فایل به معنی تکمیل یا تأیید نیست.
 
 **قاعده مرزبندی:** محصولات فعلی Vue/Quasar برای مصرف BAAB UI بازنویسی نمی‌شوند؛ نیازهای آن‌ها فقط ورودی طراحی کتابخانه React هستند. منطق تجاری CMS/ERP/Pharmacy نیز در Core قرار نمی‌گیرد.
