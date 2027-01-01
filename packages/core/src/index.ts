@@ -35,3 +35,5 @@ export * from "./components/Accordion.js";
 export * from "./components/MediaPreview.js";
 export * from "./components/AssetBrowser.js";
 export * from "./components/MediaPicker.js";
+
+export * from "./components/RichTextEditor.js";
