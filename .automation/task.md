@@ -30,65 +30,74 @@
 **Status:** BLOCKED.
 هیچ runner بدون‌نظارت Kilo فعال نیست. تا وقتی مسیر کاملاً رایگان و غیرتعاملی اثبات نشده، workflow اجرایی اضافه نکنید و هیچ سرویس/مدل پولی را فعال نکنید.
 
-## Active task
+## Completed task
 
 ### BAABUI-002 — Enforce BAAB-owned public API and isolate MUI
-**Status:** IN PROGRESS — implementation submitted in PR #8.
-**Branch:** `refactor/baabui-002-public-api-boundary`
+**Status:** COMPLETE — merged into master.
 **PR:** https://github.com/baabiran/baab-ui/pull/8
-**Priority:** P0
+**Merge commit:** `493110482632f00b1969b41ceb33224a0f6aa99f`
+**Verification:** CI run #127 passed; GitHub Pages deployment run #7 passed.
+**Delivered:** BAAB-owned public contracts, private MUI adapters, MUI boundary gate, clean consumer fixture and automated Chromium coverage.
+
+## Active task
+
+### BAABUI-003 — Product component inventory and CMS implementation plan
+**Status:** READY — documentation/audit stage active on a dedicated branch.
+**Branch:** `feat/baabui-003-component-inventory-cms-scope`
+**Priority:** P1/P2
 **Target repository:** baabiran/baab-ui
-**Roadmap:** P3 in `docs/BAAB-UI-ROADMAP.md`
+**Roadmap:** P2.5 and P3.5 in `docs/BAAB-UI-ROADMAP.md`
 
 #### Objective
-مصرف‌کننده BAAB UI باید فقط API متعلق به BAAB را ببیند. MUI/MUI X در نسخه 1.0 می‌توانند موتور داخلی باشند، اما نباید در public API، declarationها، Playground یا نیازمندی نصب مصرف‌کننده نشت کنند.
+تبدیل ماتریس محصولات به یک backlog اجرایی دقیق؛ تفکیک کامپوننت‌های موجود، ناقص، فاقد پیاده‌سازی و نیازمند تأیید؛ سپس تعیین ترتیب توسعه قابلیت‌های CMS بدون افزودن وابستگی سنگین یا تجاریِ بررسی‌نشده.
 
-#### Implementation progress (PR #8)
-- قراردادهای props متعلق به BAAB برای Button, TextField, Card, Dialog, Form, Display, List, Banner, Pagination, Date/Time Picker و DataGrid تعریف شدند؛ TreeView و سایر کامپوننت‌های دارای قرارداد مستقل حفظ شدند.
-- importهای MUI Material به exportهای صریح allowlist‌شده محدود شدند؛ importهای MUI X به فایل‌های خصوصی `adapters/mui/*` منتقل شدند.
-- MUI و Emotion از `peerDependencies` حذف و به dependency داخلی runtime منتقل شدند؛ React همچنان peer dependency است.
-- قرارداد عمومی Theme دیگر نوع MUI را افشا نمی‌کند؛ Playground از `sx` استفاده نمی‌کند و ورودی جستجو نیز رقم‌ها را مطابق locale نگه می‌دارد.
-- CI شامل source scan، declaration scan، بررسی peer dependency و نصب/typecheck یک consumer مستقل شده است.
-- CI کامل روی head `136581513e81c6d3b09b2014f258ee10f54953d7` موفق شد.
-- تست Chromium در یک static preview محلی با مسیر استقرار `/baab-ui/pr-8/` اجرا شد؛ تعامل‌های نام، checkbox، تغییر زبان، جهت RTL/LTR و Dialog موفق بودند.
-- برای جلوگیری از برداشت اشتباه از screenshot تمام‌صفحه، موقعیت AppBar پس از بازگشت به بالای صفحه در هر دو locale نیز assert شد و تست موفق بود.
-- تصاویر فارسی و انگلیسی به‌صورت artifact در run شماره `53144366469` ذخیره شدند.
-- استقرار Pages از شاخه feature پیش از شروع job انتشار رد شد؛ build نسخه تولید و PR هر دو موفق بودند و هیچ deployment جدیدی روی سایت اصلی انجام نشد. Preview عمومی هنوز در دسترس نیست.
+#### Stage 003-A — Inventory and scope (current)
+- تطبیق نیازهای BAAB ONE، Pharmacy Platform و CMS با کد و Component Status.
+- تفکیک «source موجود» از «رفتار تست‌شده» و «release-ready».
+- تعیین شکاف‌های P0/P1 و قابلیت‌های تخصصی CMS.
+- تعریف قرارداد سطح بالا، entry point، تست و دمو برای هر قابلیت.
+- ثبت ترتیب توسعه و وابستگی‌ها؛ هنوز موتورهای ثالث یا Pro/Premium انتخاب/اضافه نشوند.
 
-#### Required work
-1. Audit تمام public exports، package entry points، public types و declarationهای تولیدشده.
-2. فهرست‌کردن تمام importهای مستقیم `@mui/*` و تفکیک آن‌ها به private adapter مجاز یا import غیرمجاز.
-3. انتقال importهای غیرمجاز کامپوننت‌ها به private adapterهای allowlisted؛ بدون بازنویسی غیرضروری کامپوننت‌هایی که از قبل مرز درستی دارند.
-4. حذف هرگونه MUI type/prop/event/callback از public API و تعریف قرارداد BAAB-owned معادل.
-5. حذف `sx`، `InputProps` و سایر APIهای اختصاصی MUI از Playground و مثال‌های عمومی و جایگزینی با API عمومی BAAB.
-6. اصلاح package dependencies تا مصرف‌کننده مجبور به نصب یا معرفی MUI به‌عنوان peer dependency نباشد؛ dependency داخلی adapter را BAAB UI مدیریت کند.
-7. افزودن تست‌های CI برای source scan، declaration scan، Playground scan و یک clean consumer fixture.
-8. allowlist باید محدود، مستند و قابل بازبینی باشد؛ تست نباید import خصوصی مجاز adapter را به‌اشتباه ممنوع کند.
-9. مستندکردن یافته‌ها و نتیجه در `docs/COMPONENT-STATUS.md` و گزارش task.
+#### Proposed implementation sequence
+1. **Media and files:** asset browser/media picker, image/video preview, upload/list states; crop/focal point only after confirming CMS workflow.
+2. **Rich Text Editor:** BAAB-owned value/commands/extensions, Persian/RTL, paste sanitization and safe media insertion.
+3. **Charts:** accessible data contract, responsive container, optional engine entry point.
+4. **Kanban:** board/column/card primitives, keyboard move actions and drag/drop adapter.
+5. **Scheduler:** month/week/day/agenda, time-zone and Jalali/Gregorian contracts.
+6. **Page Builder primitives:** block registry, canvas, navigator, inspector, viewport preview, reorder and undo/redo.
 
-#### Acceptance criteria
-- هیچ MUI symbol/type/prop در declaration یا API عمومی منتشرشده وجود نداشته باشد.
-- فقط فایل‌های private adapter مشخص‌شده اجازه import از `@mui/*` داشته باشند.
-- Playground و مثال‌های عمومی فقط API BAAB را مصرف کنند.
-- یک consumer fixture تمیز بدون نصب یا import مستقیم MUI، typecheck و build شود.
-- تست MUI boundary در CI اجرا شود و در صورت نقض مرز fail کند.
-- `npm run typecheck`, `npm test`, `npm run build` و `npm run build -w baab-ui-playground` موفق باشند.
-- هیچ MUI X Pro/Premium یا وابستگی نیازمند مجوز تجاری اضافه نشود.
-- نتیجه واقعی، محدودیت‌ها، commit SHA و PR در گزارش ثبت شوند.
+#### Architecture constraints
+- Core remains product-agnostic; no CMS persistence, page schema engine, task rules, calendar business rules or permissions in Core.
+- Heavy engines must be optional entry points/dependencies; importing the core entry point must not load them.
+- Public props, values, events and callbacks remain BAAB-owned; no MUI types or APIs.
+- Evaluate dependency maintenance, bundle impact, accessibility, RTL/Jalali support and license before selection.
+- No MUI X Pro/Premium or other commercial feature without a valid license and explicit owner approval.
+- Keep the existing green brand tokens and Persian-first defaults; no CSS hacks.
+
+#### Acceptance criteria for Stage 003-A
+- Product-to-component traceability is documented.
+- Every gap is classified as missing, partial, implemented-unverified or verified.
+- Duplicate/overlapping components and Core-vs-product boundaries are resolved.
+- Each specialist component has a scoped API/behavior outline, dependency strategy and test/demo plan.
+- Implementation is split into reviewable follow-up tasks; no claim of implementation completion is made from documentation alone.
 
 #### Safety and delivery
-- branch مستقل بسازید و PR به master باز کنید؛ مستقیم روی master ننویسید.
-- پیش از تغییر، وضعیت فعلی و تست‌های موجود را بررسی کنید.
-- از CSS hack و تغییرات خارج از محدوده خودداری کنید.
-- پس از تست موفق commit و push کنید؛ merge فقط پس از تأیید مالک.
-- تست خودکار Chromium در CI اجرا شده است؛ تست دستی در مرورگر مالک و بررسی کامل accessibility همچنان باقی است.
+- Work on this branch and open a PR to master; do not push directly to master or auto-merge.
+- Do not change the live Playground during this inventory stage.
+- Run relevant repository checks after documentation changes.
+- Wait for owner review before merging or starting the next implementation branch.
 
 ## Next tasks (not yet READY)
-- **BAABUI-003 — Component inventory and CMS specialist component implementation (P3.5).**
-- **BAABUI-004 — Persian/English locale, digits, calendar and RTL/LTR consistency (P4).**
-- **BAABUI-005 — Browser E2E and accessibility verification (P5).**
-- **BAABUI-006 — Developer documentation and independent consumer examples (P6).**
-- **BAABUI-007 — Package, release and dependency/license gates (P7–P8).**
-- **BAABUI-008 — BAAB Dashboard Shell (P10; after Core 1.0 release gates).**
+- **BAABUI-003-B — Media library and asset browser primitives.**
+- **BAABUI-003-C — Rich Text Editor foundation.**
+- **BAABUI-003-D — Charts.**
+- **BAABUI-003-E — Kanban.**
+- **BAABUI-003-F — Scheduler.**
+- **BAABUI-003-G — Page Builder primitives.**
+- **BAABUI-004 — Persian/English locale, digits, calendar and RTL/LTR consistency.**
+- **BAABUI-005 — Browser E2E and accessibility verification.**
+- **BAABUI-006 — Developer documentation and independent consumer examples.**
+- **BAABUI-007 — Package, release and dependency/license gates.**
+- **BAABUI-008 — BAAB Dashboard Shell.**
 
-Do not start the next task until the current task's PR is reviewed and approved by the owner.
+Do not start implementation subtask B until Stage 003-A inventory/scope PR is reviewed and approved by the owner.
