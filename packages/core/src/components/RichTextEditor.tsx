@@ -42,7 +42,7 @@ export function sanitizeBaabEditorHTML(html: string): string {
       } else if ((name === "colspan" || name === "rowspan") && /^\d{1,2}$/.test(attr.value)) {
         attrs.push(`${name}="${attr.value}"`);
       } else if (name === "alt" || name === "title") {
-        attrs.push(`${name}="${attr.value.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}"`);
+        attrs.push(`${name}="${attr.value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}"`);
       }
     }
     if (tag === "A" && attrs.some((attr) => attr.startsWith('target="_blank"'))) attrs.push('rel="noopener noreferrer"');
