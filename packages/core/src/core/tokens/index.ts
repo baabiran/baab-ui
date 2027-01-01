@@ -1,9 +1,13 @@
 export const tokens = {
   color: {
-    primary: "#1976d2",
-    secondary: "#9c27b0",
-    background: "#ffffff",
-    text: "#1f1f1f",
+    // BAAB IRAN brand palette preview: forest green, charcoal and soft sage.
+    primary: "#123C35",
+    secondary: "#1F7A62",
+    background: "#FFFFFF",
+    surface: "#F7FAF8",
+    text: "#202826",
+    textSecondary: "#586762",
+    border: "#DCE5E1",
   },
   spacing: {
     xs: 4,
