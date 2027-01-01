@@ -44,6 +44,22 @@ BAAB UI یک کتابخانه عمومی و مستقل React + TypeScript است
 
 ## 4. فازهای باقی‌مانده
 
+### P2.5 — ممیزی نیاز محصولات و تثبیت دامنه 1.0 (مبنای اجرای همه فازها)
+
+**هدف:** هیچ کامپوننت ضروری برای محصولات فعلی و برنامه‌ریزی‌شده BAAB از قلم نیفتد.
+
+- [x] بررسی نقشه راه اصلی BAAB IRAN و وضعیت مخازن Website، BAAB ONE و Pharmacy Platform.
+- [x] ثبت ماتریس نیاز محصولات و کامپوننت‌ها در `docs/PRODUCT-COMPONENT-MATRIX.md`.
+- [x] افزودن Rich Text Editor، Charts، Kanban و Scheduler به محدوده نسخه 1.0 برای نیازهای CMS.
+- [ ] بازبینی ماتریس در Playground و تأیید دامنه هر کامپوننت پیش از پیاده‌سازی تخصصی.
+- [ ] ثبت وضعیت واقعی هر کامپوننت در `docs/COMPONENT-STATUS.md`؛ وجود فایل به معنی تکمیل یا تأیید نیست.
+
+**قاعده مرزبندی:** محصولات فعلی Vue/Quasar برای مصرف BAAB UI بازنویسی نمی‌شوند؛ نیازهای آن‌ها فقط ورودی طراحی کتابخانه React هستند. منطق تجاری CMS/ERP/Pharmacy نیز در Core قرار نمی‌گیرد.
+
+**معیار پذیرش:** تمام P0/P1 و چهار کامپوننت تخصصی CMS در ماتریس 1.0 پوشش داده شده باشند؛ موارد خارج از Core صریح باشند.
+
+
+
 ### P3 — استقلال API و تثبیت معماری عمومی
 
 **هدف:** مصرف‌کننده BAAB UI فقط با API و قراردادهای BAAB کار کند و برای استفاده روزمره مجبور به شناخت MUI نباشد.
@@ -51,11 +67,15 @@ BAAB UI یک کتابخانه عمومی و مستقل React + TypeScript است
 کارها:
 
 - [ ] ممیزی تمام exportهای عمومی و ورودی‌های package.
-- [ ] شناسایی و حذف نشت typeها و propهای MUI از API عمومی، تا جایی که نیاز مصرف‌کننده به آن‌ها نیست.
+- [ ] حذف کامل نشت typeها، propها، eventها و callbackهای MUI از API و declarationهای عمومی؛ تمام قراردادها BAAB-owned باشند.
+- [ ] انتقال MUI و MUI X به پیاده‌سازی داخلی قابل جایگزینی؛ مصرف‌کننده نباید MUI را نصب، import یا بشناسد.
+- [ ] حذف APIهای اختصاصی MUI مانند `sx` و `InputProps` از Playground و مثال‌های عمومی و تعریف APIهای BAAB جایگزین.
 - [ ] تعریف type، prop، event، value و callbackهای اختصاصی BAAB برای کامپوننت‌ها.
 - [ ] تعریف الگوی یکپارچه برای size، variant، color، disabled، loading، error و سایر رفتارهای مشترک.
 - [ ] تثبیت قرارداد BAABProvider و تنظیمات locale، direction، digits، calendar و theme.
-- [ ] جداسازی adapterهای MUI در لایه داخلی؛ مصرف‌کننده نباید به جزئیات adapter وابسته شود.
+- [ ] محدودکردن importهای MUI به allowlist مشخص در private adapter؛ هیچ کامپوننت عمومی مستقیماً MUI X را import نکند.
+- [ ] افزودن تست‌های خودکار MUI boundary شامل source scan، declaration scan، consumer fixture و Playground scan؛ شکست هر کنترل باید CI را fail کند.
+- [ ] حذف MUI از `peerDependencies` مصرف‌کننده؛ اگر Adapter داخلی هنوز به MUI نیاز دارد، dependency runtime باید توسط خود Package مدیریت شود.
 - [ ] بررسی سازگاری تمام کامپوننت‌ها با React 19 و TypeScript.
 - [ ] تعریف سیاست deprecation و تغییرات ناسازگار API.
 - [ ] تعیین export pathهای عمومی و پایدار و جلوگیری از export ناخواسته فایل‌های داخلی.
@@ -63,10 +83,27 @@ BAAB UI یک کتابخانه عمومی و مستقل React + TypeScript است
 
 **معیار پذیرش:**
 
-- برای ساخت فرم، جدول، دیالوگ و صفحات متداول، import مستقیم MUI در کد مصرف‌کننده لازم نباشد.
+- یک پروژه مصرف‌کننده مستقل بدون نصب/import/type/prop مستقیم MUI بتواند کامپوننت‌ها را استفاده، typecheck و build کند.
+- فایل‌های declaration عمومی هیچ نماد یا مسیر `@mui/*` نداشته باشند.
+- فقط private adapterهای allowlist‌شده مجاز به import MUI باشند و تست مرز در CI اجباری باشد.
 - typecheck و build تمام packageها موفق باشد.
 - API عمومی و exportها مستند و دارای تست باشند.
 - وابستگی‌های داخلی و عمومی به‌وضوح از هم جدا باشند.
+
+### P3.5 — تکمیل مجموعه کامپوننت‌های 1.0 و CMS
+
+**هدف:** توسعه تمام کامپوننت‌های مصوب ماتریس محصولات، نه توقف در مجموعه فعلی P0/P1/P2.
+
+- [ ] تکمیل شکاف‌های P0/P1 موجود: کنترل‌های فرم، layout/navigation، data display، فایل/رسانه، AI conversation و حالت‌های استاندارد.
+- [ ] پیاده‌سازی Rich Text Editor با API و extension contract مستقل، paste sanitization، RTL/LTR و پشتیبانی متن فارسی.
+- [ ] پیاده‌سازی Charts با API داده BAAB، accessibility و optional entry point/dependency.
+- [ ] پیاده‌سازی Kanban با drag/drop، keyboard-accessible actions و قرارداد مستقل از منطق task محصول.
+- [ ] پیاده‌سازی Scheduler با نماهای ماه/هفته/روز/agenda، time zone، locale و قرارداد تاریخ Jalali/Gregorian.
+- [ ] پیاده‌سازی primitives موردنیاز Page Builder: block canvas/registry contract، block navigator، inspector، preview viewport، reorder و undo/redo؛ CMS runtime و persistence خارج از Core بمانند.
+- [ ] برای هر کامپوننت دموهای فارسی/انگلیسی و حالت‌های تعاملی در Playground اضافه شود.
+- [ ] برای dependencyهای سنگین، entry point و بارگذاری اختیاری تعریف شود تا مصرف‌کننده فقط قابلیت موردنیاز را دریافت کند.
+
+**معیار پذیرش:** هیچ کامپوننت مصوب P0/P1 یا چهار قابلیت تخصصی CMS بدون API، دمو، مستندات و تست باقی نماند؛ وضعیت هر مورد صادقانه در Component Status ثبت شود.
 
 ### P4 — یکپارچگی رفتار و تجربه فارسی/انگلیسی
 
@@ -99,7 +136,9 @@ BAAB UI یک کتابخانه عمومی و مستقل React + TypeScript است
 
 کارها:
 
-- [ ] تکمیل تست واحد برای منطق و رفتار تمام کامپوننت‌ها.
+- [ ] تکمیل تست واحد برای منطق و رفتار تمام کامپوننت‌ها، از جمله Rich Text Editor، Charts، Kanban و Scheduler.
+- [ ] افزودن تست integration و browser E2E برای سناریوهای CMS authoring، ویرایش متن، نمودار، جابه‌جایی کارت Kanban و زمان‌بندی رویداد.
+- [ ] اجرای تست MUI boundary در هر Pull Request و هر release؛ این تست یک gate مستقل و اجباری است.
 - [ ] افزودن تست integration برای سناریوهای واقعی و ترکیب چند کامپوننت.
 - [ ] تست تعامل mouse، keyboard، focus، blur، submit و selection.
 - [ ] تست حالت‌های disabled، loading، error، helper، required و validation.
@@ -244,7 +283,7 @@ BAAB UI یک کتابخانه عمومی و مستقل React + TypeScript است
 - BAAB UI Pro و بسته‌های پیشرفته تجاری.
 - کاتالوگ بزرگ Templateهای تخصصی.
 - Rich Text Editor، Chart، Kanban، Scheduler و سایر کامپوننت‌های تخصصی؛ ابتدا باید نیاز واقعی و اولویت آن‌ها ارزیابی شود.
-- جایگزینی کامل MUI با زیرساخت UI دیگر؛ این موضوع تصمیم معماری آینده است، نه الزام انتشار نسخه فعلی.
+- حذف کامل MUI از implementation runtime و جایگزینی Adapter با پیاده‌سازی کاملاً اختصاصی؛ این کار از MUI-free public API جداست و نیازمند تصمیم/فاز مستقل است.
 - بازنویسی پروژه‌های Vue/Quasar برای مصرف BAAB UI.
 
 معماری باید تا حد معقول امکان توسعه آینده را حفظ کند، اما برای قابلیت‌های خارج از محدوده، پیاده‌سازی زودهنگام انجام نشود.
@@ -253,15 +292,17 @@ BAAB UI یک کتابخانه عمومی و مستقل React + TypeScript است
 
 | ترتیب | فاز | خروجی اصلی |
 |---|---|---|
-| 1 | P3 | API مستقل BAAB و تثبیت معماری |
-| 2 | P4 | یکپارچگی locale، تاریخ، عدد، Theme و RTL/LTR |
-| 3 | P5 | تست کامل، مرورگر و Accessibility |
-| 4 | P6 | مستندات توسعه‌دهنده |
-| 5 | P7 | Package، CI و Release pipeline |
-| 6 | P8 | مجوزها و آمادگی Open Source |
-| 7 | P9 | اولین Template تجاری |
+| 1 | P2.5 | ممیزی محصولات و تثبیت ماتریس کامپوننت‌ها |
+| 2 | P3 | API مستقل BAAB و تثبیت معماری |
+| 3 | P3.5 | تکمیل تمام کامپوننت‌های عمومی و CMS |
+| 4 | P4 | یکپارچگی locale، تاریخ، عدد، Theme و RTL/LTR |
+| 5 | P5 | تست کامل، مرورگر، MUI boundary و Accessibility |
+| 6 | P6 | مستندات توسعه‌دهنده |
+| 7 | P7 | Package، CI و Release pipeline |
+| 8 | P8 | مجوزها و آمادگی Open Source |
+| 9 | P9 | اولین Template تجاری (پس از Core 1.0) |
 
-این ترتیب وابستگی‌ها را رعایت می‌کند؛ برای مثال مستندسازی نهایی و انتشار باید پس از تثبیت API انجام شوند.
+این ترتیب وابستگی‌ها را رعایت می‌کند؛ ممیزی محصول و API باید پیش از توسعه تخصصی انجام شوند، تمام کامپوننت‌های مصوب باید پیش از quality/release تکمیل شوند و مستندسازی نهایی پس از تثبیت API انجام شود. جزئیات و فهرست کامل در `docs/PRODUCT-COMPONENT-MATRIX.md` است.
 
 ## 7. روش اجرای هر فاز
 
@@ -280,13 +321,17 @@ BAAB UI یک کتابخانه عمومی و مستقل React + TypeScript است
 ### Core 1.0 زمانی تکمیل است که:
 
 - [ ] P0 تا P8 تکمیل و معیارهای پذیرش آن‌ها تأیید شده باشند.
-- [ ] API عمومی BAAB پایدار و مستقل از نوع‌های MUI باشد.
+- [ ] API عمومی BAAB پایدار و مستقل از type/prop/eventهای MUI باشد و مصرف‌کننده هیچ MUI package را مستقیماً نصب یا import نکند.
+- [ ] MUI boundary tests در CI سبز باشند؛ هیچ MUI reference خارج از private adapter allowlist نباشد.
+- [ ] تمام P0/P1های ماتریس و Rich Text Editor، Charts، Kanban و Scheduler برای CMS تکمیل، مستند و در Playground قابل آزمایش باشند.
+- [ ] CMS Page Builder primitives موردنیاز در Core موجود باشند، بدون انتقال CMS backend یا business logic به کتابخانه.
 - [ ] رفتار فارسی/انگلیسی، RTL/LTR، ارقام و تقویم در تمام اجزای مربوط تأیید شده باشد.
 - [ ] کامپوننت‌های منتشرشونده تست واحد و integration مناسب داشته باشند.
 - [ ] تست مرورگر و Accessibility انجام و نتیجه ثبت شده باشد.
 - [ ] مستندات نصب و API با نسخه واقعی منطبق باشند.
 - [ ] نصب و مصرف Package در یک پروژه مستقل تأیید شده باشد.
 - [ ] CI، versioning، changelog و release process فعال باشند.
+- [ ] Playground در یک URL پایدار آنلاین منتشر شده باشد و هر تغییر تأییدشده قابل مشاهده باشد.
 - [ ] مجوز Core و تمام وابستگی‌ها و Assetها روشن و مستند باشد.
 - [ ] Release پایدار Core 1.0 منتشر و قابل نصب باشد.
 
