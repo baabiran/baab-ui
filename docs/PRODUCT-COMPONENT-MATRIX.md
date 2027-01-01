@@ -113,7 +113,7 @@ The inventory is delivered in reviewable stages. This is an implementation order
 | 003-F | Scheduler | Calendar views, event renderers and interaction callbacks | Timezone, locale and Jalali/Gregorian contracts; no scheduling business rules |
 | 003-G | Page Builder primitives | Registry, canvas, navigator, inspector, viewport, undo/redo | No CMS schema, renderer runtime, publishing or persistence engine in Core |
 
-### Cross-cutting implementation rules
+#### BAABUI-003-B media delivery contract\n- `BaabMediaAsset` is consumer-supplied metadata; the library does not own storage, upload transport, authorization, deletion or persistence.\n- `BaabAssetBrowser` provides search, kind filters, selection and optional preview callbacks.\n- `BaabMediaPicker` is a controlled dialog with single/multiple selection and confirmation callbacks.\n- `BaabMediaPreview` renders image, video, audio and a safe document fallback; it does not execute or embed arbitrary document content.\n- Crop/focal-point editing is deferred until a confirmed CMS workflow justifies its API and dependency cost.\n\n### Cross-cutting implementation rules
 - Audit existing primitives before adding a second component with overlapping responsibility.
 - Public APIs must be BAAB-owned and must not expose MUI types or props.
 - Heavy engines must be imported through optional entry points so the core entry point stays lean.
