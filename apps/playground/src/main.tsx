@@ -1,5 +1,6 @@
 import React from "react";
 import { Workflows } from "./workflows";
+import { MediaLibraryDemo } from "./MediaLibraryDemo";
 import { Advanced } from "./advanced";
 import ReactDOM from "react-dom/client";
 import "@baab/ui-core/fonts.css";
@@ -52,6 +53,7 @@ function Demo() {
         <BaabLoading size={20} />
       </BaabCard>
       <Workflows />
+      <MediaLibraryDemo />
       <Advanced />
       <BaabDataGrid
         rows={[{ id: 1, name: fa ? "علی" : "Ali", score: 18 }, { id: 2, name: fa ? "سارا" : "Sara", score: 20 }]}
