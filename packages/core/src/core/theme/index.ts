@@ -15,8 +15,24 @@ export function createBaabTheme(locale: "fa" | "en", direction: "rtl" | "ltr") {
       palette: {
         primary: { main: tokens.color.primary },
         secondary: { main: tokens.color.secondary },
-        background: { default: tokens.color.background },
-        text: { primary: tokens.color.text },
+        background: {
+          default: tokens.color.background,
+          paper: tokens.color.surface,
+        },
+        text: {
+          primary: tokens.color.text,
+          secondary: tokens.color.textSecondary,
+        },
+        divider: tokens.color.border,
+      },
+      components: {
+        MuiOutlinedInput: {
+          styleOverrides: {
+            notchedOutline: {
+              borderColor: tokens.color.border,
+            },
+          },
+        },
       },
     },
     locale === "fa" ? faIR : {},
