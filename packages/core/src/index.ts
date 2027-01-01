@@ -1,4 +1,5 @@
 export * from "./core/provider/index.js";
+export * from "./core/theme/index.js";
 export * from "./core/tokens/index.js";
 export * from "./core/localization/index.js";
 export * from "./components/Button.js";
