@@ -14,7 +14,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - name: Enforce BAAB public API boundary
-        run: npm run check:public-api
+        run: npm run check:public-api -w @baab/ui-core
       - name: Check that the published entry points load in Node
         working-directory: packages/core
         run: node -e "Promise.all(['index','date-picker','data-grid','tree-view'].map(n => import('./dist/' + n + '.js'))).catch(e => { console.error(e); process.exit(1); })"
