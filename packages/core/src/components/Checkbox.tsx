@@ -1,5 +1,4 @@
 import { Checkbox as MuiCheckbox, FormControlLabel, FormHelperText } from "../adapters/mui/index.js";
-import type { ComponentProps } from "react";
 
 export interface BaabCheckboxProps {
   label?: string;
@@ -16,7 +15,7 @@ export function BaabCheckbox(props: BaabCheckboxProps) {
   const { label, checked, onChange, disabled, required, helperText, error, name } = props;
   const controlProps = checked === undefined
     ? { defaultChecked: false, onChange: (_event: unknown, nextChecked: boolean) => onChange?.(nextChecked) }
-    : { checked, onChange: (e: any) => onChange?.(e.target.checked) };
+    : { checked, onChange: (_event: unknown, nextChecked: boolean) => onChange?.(nextChecked) };
   return (
     <>
       <FormControlLabel
