@@ -10,7 +10,7 @@
 - **Protected branch:** master
 - **Implementation branch:** `refactor/baabui-002-public-api-boundary`
 - **Pull request:** https://github.com/baabiran/baab-ui/pull/8
-- **Latest branch commit:** `b178178d235ed5cdaac73236fb3e0bc80e532665`
+- **Latest validated implementation commit:** `cead2f485a9632e029c9f5b4749bf0b48cd2684c`
 - **Previous task:** BAABUI-001 — PARTIALLY COMPLETE; do not rerun as a whole
 - **Current focus:** P3 — BAAB-owned public API and private MUI adapter boundary
 - **Next action:** Owner reviews PR #8. Do not merge until explicit approval.

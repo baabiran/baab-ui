@@ -37,7 +37,7 @@ The following changes are implemented on the PR branch:
 
 **PR #8 implementation:** MUI/MUI X are private runtime implementation dependencies; only allowlisted files under `src/adapters/mui/` import them. Public declarations are scanned and the clean consumer fixture passes without direct MUI declarations. Consumers must not import MUI or encounter MUI-specific public types/props/events.
 
-**Automated validation:** CI passed on implementation commit `cead2f485a9632e029c9f5b4749bf0b48cd2684c`, including 58 unit tests and the clean consumer install/typecheck. The documentation follow-up commit is `b178178d235ed5cdaac73236fb3e0bc80e532665`.
+**Automated validation:** CI passed on implementation commit `cead2f485a9632e029c9f5b4749bf0b48cd2684c`, including 58 unit tests and the clean consumer install/typecheck.
 
 **Version policy:** Complete removal of MUI from dependencies/source/build/runtime is a version 2.0 objective, not a 1.0 release blocker.
 
