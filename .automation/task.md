@@ -6,7 +6,7 @@
 - روی `master` مستقیماً تغییر ندهید و هیچ PR را خودکار merge نکنید.
 - پس از هر تغییر، تست‌های مرتبط و سپس تست‌های کامل پروژه اجرا شوند.
 - پس از موفقیت تست‌ها، commit و push انجام شود؛ گزارش دقیق در همین مخزن ثبت شود.
-- تست مرورگر توسط مالک پروژه، پس از بررسی PR و تأیید او انجام می‌شود؛ Kilo نباید بدون درخواست مالک dev server اجرا کند.
+- تست مرورگر توسط مالک پروژه، پس از بررسی PR و تأیید او انجام می‌شود؛ dev server فقط در صورت نیاز و با درخواست مالک اجرا شود.
 
 ## Completed / partially completed history
 
@@ -34,13 +34,23 @@
 ## Active task
 
 ### BAABUI-002 — Enforce BAAB-owned public API and isolate MUI
-**Status:** READY
+**Status:** IN PROGRESS — implementation submitted in PR #8.
+**Branch:** `refactor/baabui-002-public-api-boundary`
+**PR:** https://github.com/baabiran/baab-ui/pull/8
 **Priority:** P0
 **Target repository:** baabiran/baab-ui
 **Roadmap:** P3 in `docs/BAAB-UI-ROADMAP.md`
 
 #### Objective
 مصرف‌کننده BAAB UI باید فقط API متعلق به BAAB را ببیند. MUI/MUI X در نسخه 1.0 می‌توانند موتور داخلی باشند، اما نباید در public API، declarationها، Playground یا نیازمندی نصب مصرف‌کننده نشت کنند.
+
+#### Implementation progress (PR #8)
+- قراردادهای props متعلق به BAAB برای Button, TextField, Card, Dialog, Form, Display, List, Banner, Pagination, Date/Time Picker و DataGrid تعریف شدند؛ TreeView و سایر کامپوننت‌های دارای قرارداد مستقل حفظ شدند.
+- importهای MUI Material به exportهای صریح allowlist‌شده محدود شدند؛ importهای MUI X به فایل‌های خصوصی `adapters/mui/*` منتقل شدند.
+- MUI و Emotion از `peerDependencies` حذف و به dependency داخلی runtime منتقل شدند؛ React همچنان peer dependency است.
+- قرارداد عمومی Theme دیگر نوع MUI را افشا نمی‌کند؛ Playground از `sx` استفاده نمی‌کند و ورودی جستجو نیز رقم‌ها را مطابق locale نگه می‌دارد.
+- CI شامل source scan، declaration scan، بررسی peer dependency و نصب/typecheck یک consumer مستقل شده است.
+- اجرای CI روی commit `cead2f485a9632e029c9f5b4749bf0b48cd2684c` موفق شد؛ browser/accessibility verification هنوز نیازمند تأیید مالک است.
 
 #### Required work
 1. Audit تمام public exports، package entry points، public types و declarationهای تولیدشده.
