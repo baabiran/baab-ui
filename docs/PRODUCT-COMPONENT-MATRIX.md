@@ -82,6 +82,11 @@ Priority: **P0** = foundation / required by multiple products; **P1** = required
 - Controlled/uncontrolled contracts, stable callbacks, clear value serialization.
 - All visible states demonstrated in Playground and covered by relevant tests.
 
+### 3.9 Shared identity and authentication UI patterns
+- Shared visual patterns required by BAAB products: Login, Register, Forgot Password, Reset Password and OTP Verification.
+- These are UI patterns/components only. Authentication policy, password hashing, OTP delivery, session lifecycle, rate limits and authorization remain in the product Identity & Access module/service.
+- The consumer supplies enabled login modes (`password`, `sms_otp`, `both`) and independent registration phone-verification settings; BAAB UI does not hardcode these policies.
+
 ## 4. Existing component inventory (repository audit)
 
 The current source tree contains these component implementations or entry points:
