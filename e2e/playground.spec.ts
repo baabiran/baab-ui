@@ -15,10 +15,16 @@ test("Persian-first Playground supports core interactions", async ({ page }) => 
   await checkbox.check({ force: true });
   await expect(checkbox).toBeChecked();
 
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const faHeader = await page.locator("header").first().boundingBox();
+  expect(faHeader?.y ?? 999).toBeLessThan(10);
   await page.screenshot({ path: "test-results/pr-8-persian.png", fullPage: true });
 
   await page.getByRole("button", { name: "English" }).click();
   await expect(page.getByText("Locale: en / Direction: ltr")).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const enHeader = await page.locator("header").first().boundingBox();
+  expect(enHeader?.y ?? 999).toBeLessThan(10);
   await page.screenshot({ path: "test-results/pr-8-english.png", fullPage: true });
 
   await page.getByRole("button", { name: "Details" }).click();
