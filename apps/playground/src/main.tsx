@@ -1,6 +1,7 @@
 import React from "react";
 import { Workflows } from "./workflows";
 import { MediaLibraryDemo } from "./MediaLibraryDemo";
+import { RichTextEditorDemo } from "./RichTextEditorDemo";
 import { Advanced } from "./advanced";
 import ReactDOM from "react-dom/client";
 import "@baab/ui-core/fonts.css";
@@ -54,6 +55,7 @@ function Demo() {
       </BaabCard>
       <Workflows />
       <MediaLibraryDemo fa={fa} />
+      <RichTextEditorDemo fa={fa} />
       <Advanced />
       <BaabDataGrid
         rows={[{ id: 1, name: fa ? "علی" : "Ali", score: 18 }, { id: 2, name: fa ? "سارا" : "Sara", score: 20 }]}
