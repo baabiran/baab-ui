@@ -1,7 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = process.cwd();
+const scriptDir = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(scriptDir, "..");
 const sourceRoot = path.join(root, "packages/core/src");
 const adapterRoot = path.join(sourceRoot, "adapters/mui");
 const distRoot = path.join(root, "packages/core/dist");
