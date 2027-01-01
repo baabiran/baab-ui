@@ -12,7 +12,7 @@ This document distinguishes source implementation from verified behavior and rel
 | Navigation/data P1: Table, Pagination, DataGrid, TreeView, Autocomplete, Menu, Tabs, Stepper, Accordion | Source implementations exist; public API boundary and clean consumer checks passed | Interaction and workflow verification |
 | Files/chat P1: FileUpload, FileList, ChatMessage | Source implementations exist; BAABUI-003-B adds AssetBrowser, MediaPicker and MediaPreview | Upload integration, selection workflows, browser and accessibility verification |
 | Date/time P1: DatePicker, TimePicker, DateRangePicker | MUI X is isolated in private adapters; BAAB-owned props are CI-checked | Jalali/Gregorian behavior and serialization audit |
-| CMS authoring P2: Rich Text Editor, Charts, Kanban, Scheduler | Not implemented | Required for planned 1.0 scope |
+| CMS authoring P2: Rich Text Editor, Charts, Kanban, Scheduler | Rich Text Editor foundation implemented in BAABUI-003-C; Charts, Kanban and Scheduler not implemented | Editor browser/accessibility verification and advanced authoring workflows remain; other specialist components are pending |
 | CMS builder P2: Block canvas/registry, navigator, inspector, responsive preview, undo/redo | Not implemented | Required UI primitives for planned 1.0 scope |
 | CMS media P1: Media picker, asset browser, image/video/audio preview | Initial source and Playground demo implemented in BAABUI-003-B; tests/build and browser acceptance pending | Add asset metadata/detail states and evaluate crop/focal point only when CMS workflow requires it | Partial / unverified |
 
@@ -48,7 +48,7 @@ The current source inventory below is a source-level baseline, not a claim of be
 | AI and conversation | ChatMessage | Conversation list, ChatInput/PromptInput, streaming/typing, source/citation item, retry/copy and empty/error states | Partial |
 | Date/time | DatePicker, TimePicker, DateRangePicker | Verify Jalali/Gregorian parsing, display, serialization, week start and timezone contract | Implemented / unverified |
 | Identity UI patterns | Existing form primitives | Login/Register/Forgot/Reset/OTP composition patterns; identity logic stays outside UI | Not inventoried |
-| Rich Text Editor | None identified in source baseline | BAAB-owned editor API, extensions, paste sanitization, RTL/Persian and safe media insertion | Not implemented |
+| Rich Text Editor | `BaabRichTextEditor`, controlled HTML contract, toolbar, extension callbacks, media insertion hook and HTML allowlist sanitizer | Browser behavior, paste edge cases, keyboard/accessibility and cross-browser verification; server-side sanitization remains consumer responsibility | Implemented / unverified |
 | Charts | None identified in source baseline | Accessible data contract, supported chart types, responsive/RTL labels, optional engine | Not implemented |
 | Kanban | None identified in source baseline | Board/column/card, ordering, keyboard move actions and drag/drop | Not implemented |
 | Scheduler | None identified in source baseline | Month/week/day/agenda, timezone, recurring event contract, Jalali/Gregorian | Not implemented |
@@ -79,3 +79,13 @@ Status meanings:
 - **Release-ready:** all applicable API, tests, docs, browser, accessibility and owner-review gates are complete.
 
 PR #8 has passed automated CI and its initial Chromium browser checks. Owner review, manual browser acceptance and broader accessibility verification remain pending. No component group is declared fully release-ready.
+
+
+## BAABUI-003-C — Rich Text Editor foundation
+
+- Public component: `BaabRichTextEditor`, exported from the core entry point.
+- Supports controlled/uncontrolled HTML, formatting, headings, lists, links, basic table insertion, undo/redo, optional media insertion and consumer-defined toolbar extensions.
+- Locale-aware Persian/English labels and RTL/LTR direction are wired to `BAABProvider`.
+- Pasted and inserted HTML passes through a strict allowlist sanitizer. This is defense-in-depth for the editing surface, not a replacement for server-side validation and sanitization.
+- No additional runtime dependency was added. The BAAB-owned API leaves room to replace the browser editing engine later.
+- Playground demo and unit tests are included. CI and browser verification are pending.

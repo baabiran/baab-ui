@@ -162,3 +162,16 @@ BAAB UI 1.0 is not complete until:
 - Marketplace, third-party extension marketplace and large commercial template catalogue.
 - Full rewrite of existing Vue/Quasar products.
 - Zero-MUI runtime implementation is explicitly deferred to BAAB UI 2.0; 1.0 requires a MUI-free public API/consumer experience and a private replaceable adapter.
+
+
+## BAABUI-003-C — Rich Text Editor contract
+
+- Component: `BaabRichTextEditor`; public import: `@baab/ui-core`.
+- Value format: sanitized HTML string; supports controlled `value/onChange` and uncontrolled `defaultValue`.
+- Editing surface: inline formatting, headings, ordered/unordered lists, blockquote, links, basic table insertion, undo/redo.
+- Extension contract: consumer-provided toolbar actions receive BAAB editor methods (`focus`, `getHTML`, `getText`, `insertHTML`, `insertImage`).
+- Media contract: consumer supplies the media picker and selected asset URL; the editor does not upload or store assets.
+- Security: strict element/attribute/URL allowlist on paste and programmatic insertion; the product backend must sanitize again before storing or rendering untrusted content.
+- Locale: Persian-first RTL and English LTR derive from `BAABProvider`.
+- Dependency decision: no new runtime package in this foundation; preserve a BAAB-owned API so the editing engine can be replaced without changing consumer contracts.
+- Verification: unit tests and Playground demo are included; browser and accessibility acceptance remain outstanding.

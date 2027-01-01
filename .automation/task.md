@@ -87,9 +87,23 @@
 - Run relevant repository checks after documentation changes.
 - Wait for owner review before merging or starting the next implementation branch.
 
-## Active implementation task\n\n### BAABUI-003-B — Media library and asset browser primitives\n**Status:** IMPLEMENTED — PR #10 open for owner review; CI run #147 passed.\n**Delivered in this branch:** `BaabAssetBrowser`, `BaabMediaPicker`, `BaabMediaPreview`, public exports, initial preview tests and Playground demo.\n**Boundaries:** asset metadata and storage/upload/authorization/persistence are consumer-owned; crop/focal-point editing remains deferred.\n**Validation:** CI run #147 passed npm ci, typecheck, tests, package build, public API boundary, entry-point smoke imports, Playground build and clean consumer installation.\n**PR:** https://github.com/baabiran/baab-ui/pull/10\n**Remaining:** owner review and browser acceptance after the PR is accepted and deployed. Do not merge without explicit owner approval.\n\n## Next tasks (not yet READY)
-- **BAABUI-003-B — Media library and asset browser primitives.** (active; see above)
-- **BAABUI-003-C — Rich Text Editor foundation.**
+## Completed implementation tasks
+
+### BAABUI-003-B — Media library and asset browser primitives
+**Status:** MERGED — PR #10; merge commit `f710d98b1ca482609c892b480db4ac6b5116abaa`.
+**Delivered:** `BaabAssetBrowser`, `BaabMediaPicker`, `BaabMediaPreview`, public exports, tests and Playground demo.
+**Boundaries:** asset metadata and storage/upload/authorization/persistence remain consumer-owned; crop/focal-point editing remains deferred.
+**Validation:** CI run #147 passed. Browser acceptance remains an owner task.
+
+### BAABUI-003-C — Rich Text Editor foundation
+**Status:** IMPLEMENTED ON BRANCH — CI green (run #173); awaiting owner review.
+**Branch:** `feat/baabui-003-c-rich-text-editor`
+**Delivered:** `BaabRichTextEditor`, controlled/uncontrolled HTML contract, formatting toolbar, heading/list/blockquote/link/table actions, undo/redo, extension API, safe media insertion callback, allowlist HTML sanitizer, tests, Playground demo and documentation.
+**Boundaries:** no persistence, publishing, permissions, media upload/storage or server-side content trust. Consumer backend must validate/sanitize before storage/rendering.
+**Dependency decision:** no new runtime dependency; keep the BAAB API replaceable.
+**Remaining:** CI run #173 passed all checks; owner review, then browser/accessibility acceptance after deployment. PR #12: https://github.com/baabiran/baab-ui/pull/12.
+
+## Next tasks
 - **BAABUI-003-D — Charts.**
 - **BAABUI-003-E — Kanban.**
 - **BAABUI-003-F — Scheduler.**
@@ -100,4 +114,4 @@
 - **BAABUI-007 — Package, release and dependency/license gates.**
 - **BAABUI-008 — BAAB Dashboard Shell.**
 
-Stage 003-A was approved by the owner and merged in PR #9. Continue with the active 003-B branch; do not start 003-C until 003-B has been reviewed and accepted.
+Stage 003-A was approved and merged in PR #9. Stage 003-B was merged in PR #10. Stage 003-C is now the active implementation branch; do not start 003-D until owner acceptance.
