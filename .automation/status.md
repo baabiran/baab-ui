@@ -1,15 +1,23 @@
-# BAAB Automation Status
+# BAAB UI — Automation Status
 
-- **System status:** MANUAL TASK QUEUE (no unattended runner)
-- **Active task:** BAABUI-001
+- **System status:** MANUAL TASK QUEUE — no unattended Kilo runner
+- **Active task:** BAABUI-002
 - **Task status:** READY (manual Kilo execution)
-- **Execution mode:** Not configured
+- **Execution mode:** Manual; Kilo is not polling GitHub automatically
 - **Paid Kilo Cloud:** Prohibited
 - **Paid model/API:** Prohibited
 - **Target repository:** baabiran/baab-ui
 - **Protected branch:** master
-- **Next action:** Execute BAABUI-001 manually with Kilo; AUTO-001 remains BLOCKED pending proof of a genuinely free, non-interactive runner.
+- **Previous task:** BAABUI-001 — PARTIALLY COMPLETE; do not rerun as a whole
+- **Current focus:** P3 — BAAB-owned public API and private MUI adapter boundary
+- **Next action:** Execute BAABUI-002 on a dedicated branch, validate, commit, push and open a PR. Wait for owner review before merge.
 
-## Current limitations
+## Verified project state
+- Single-page Playground is published at https://baabiran.github.io/baab-ui/
+- The Persian name-field digit fix is merged.
+- CI and GitHub Pages deployment for commit `040a0d181f34c7c22ef7f7e48f4e46e9ca920f2a` completed successfully.
+- Browser E2E and owner acceptance are not claimed as complete.
+- AUTO-001 remains BLOCKED; no unattended runner is configured.
 
-The task queue is stored in GitHub, but no runner or unattended agent has been configured yet. Merely adding these files does not cause Kilo to poll GitHub or execute tasks. No automation should be described as active until an end-to-end run has been verified.
+## Operating rule
+The task queue is a manual instruction source only. GitHub does not execute tasks merely because a task is marked READY. Do not describe automation as active until an end-to-end unattended run is proven.
