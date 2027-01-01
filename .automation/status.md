@@ -1,14 +1,14 @@
 # BAAB Automation Status
 
-- **System status:** BOOTSTRAP
-- **Active task:** AUTO-001
-- **Task status:** READY
+- **System status:** MANUAL TASK QUEUE (no unattended runner)
+- **Active task:** BAABUI-001
+- **Task status:** READY (manual Kilo execution)
 - **Execution mode:** Not configured
 - **Paid Kilo Cloud:** Prohibited
 - **Paid model/API:** Prohibited
 - **Target repository:** baabiran/baab-ui
 - **Protected branch:** master
-- **Next action:** Verify a genuinely free, non-interactive Kilo CLI execution path before implementing a runner.
+- **Next action:** Execute BAABUI-001 manually with Kilo; AUTO-001 remains BLOCKED pending proof of a genuinely free, non-interactive runner.
 
 ## Current limitations
 

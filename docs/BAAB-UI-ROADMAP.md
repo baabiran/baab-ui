@@ -293,6 +293,22 @@ BAAB UI یک کتابخانه عمومی و مستقل React + TypeScript است
 - Template به Backend یا محصول اختصاصی BAAB IRAN وابسته نباشد، مگر آنکه آن وابستگی صریحاً جزو محصول تعریف شده باشد.
 - Demo، مجوز، راهنمای نصب و نسخه سازگار آن مشخص باشد.
 
+### P10 — BAAB Dashboard Shell (پس از تثبیت Core 1.0)
+
+**هدف:** ساخت پوسته مدیریتی مشترک برای محصولات React آینده BAAB، بدون ادغام آن با کتابخانه کامپوننتی و بدون انتقال منطق تجاری محصولات به UI.
+
+- [ ] ایجاد package مستقل (برای مثال `@baab/ui-dashboard`) بر پایه BAAB UI Core؛ Dashboard Shell بخشی از `@baab/ui-core` نشود.
+- [ ] ارائه layout مشترک شامل Header، Sidebar، responsive navigation، breadcrumb، profile menu، notifications، global search و content frame.
+- [ ] تعریف قرارداد تزریق navigation items، route links، product branding، actions و dashboard widgets از سمت محصول مصرف‌کننده.
+- [ ] پشتیبانی از permission-aware navigation با ورودی permission state از محصول؛ Shell خودش مالک authorization یا policy engine نیست.
+- [ ] پشتیبانی کامل از fa/RTL/Persian digits/Jalali و en/LTR/Latin digits/Gregorian.
+- [ ] ایجاد الگوی فرم‌های مشترک Login، Register، Forgot Password، OTP Verification و Reset Password به‌عنوان UI patterns؛ احراز هویت، ارسال OTP، session و security policy خارج از Shell هستند.
+- [ ] ساخت یک demo/reference page در Playground که پوسته را با داده‌های ساختگی و چند منوی محصولی نشان دهد.
+- [ ] تست responsive، keyboard navigation، accessibility و consumer integration.
+- [ ] انتشار نسخه مستقل پس از عبور Core 1.0 از release gates.
+
+**معیار پذیرش:** دو اپلیکیشن نمونه بتوانند بدون کپی‌کردن Shell، پوسته یکسان را با منوها، مجوزها، برند و widgetهای متفاوت مصرف کنند؛ هیچ منطق تجاری یا احراز هویت backend در Shell قرار نگیرد.
+
 ## 5. موارد خارج از محدوده تکمیل Core 1.0
 
 موارد زیر در نقشه راه آینده باقی می‌مانند و نباید انتشار Core را بی‌دلیل متوقف کنند:
