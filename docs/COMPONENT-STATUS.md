@@ -10,11 +10,11 @@ This document distinguishes source implementation from verified behavior and rel
 | Forms P0: Button, TextField, NumberField, Textarea, Select, Checkbox, RadioGroup, Switch, FormField, Form | Source implementations exist; public props are BAAB-owned and CI-checked | Full behavioral coverage and browser/accessibility verification |
 | Display/layout P0: Card, Display, Layout, List, Loading, Progress, Banner, Snackbar | Source implementations exist; public props are BAAB-owned and CI-checked | Responsive behavior and accessibility audit |
 | Navigation/data P1: Table, Pagination, DataGrid, TreeView, Autocomplete, Menu, Tabs, Stepper, Accordion | Source implementations exist; public API boundary and clean consumer checks passed | Interaction and workflow verification |
-| Files/chat P1: FileUpload, FileList, ChatMessage | Source implementations exist | Public API, upload/chat workflows and browser verification |
+| Files/chat P1: FileUpload, FileList, ChatMessage | Source implementations exist; BAABUI-003-B adds AssetBrowser, MediaPicker and MediaPreview | Upload integration, selection workflows, browser and accessibility verification |
 | Date/time P1: DatePicker, TimePicker, DateRangePicker | MUI X is isolated in private adapters; BAAB-owned props are CI-checked | Jalali/Gregorian behavior and serialization audit |
 | CMS authoring P2: Rich Text Editor, Charts, Kanban, Scheduler | Not implemented | Required for planned 1.0 scope |
 | CMS builder P2: Block canvas/registry, navigator, inspector, responsive preview, undo/redo | Not implemented | Required UI primitives for planned 1.0 scope |
-| CMS media P1: Media picker, asset browser, image/video preview, crop/focal point | Not implemented | Confirm final scope against CMS workflows |
+| CMS media P1: Media picker, asset browser, image/video/audio preview | Initial source and Playground demo implemented in BAABUI-003-B; tests/build and browser acceptance pending | Add asset metadata/detail states and evaluate crop/focal point only when CMS workflow requires it | Partial / unverified |
 
 ## Playground and deployment
 

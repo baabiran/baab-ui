@@ -1,24 +1,24 @@
 # BAAB UI — Automation Status
 
 - **System status:** MANUAL TASK QUEUE — no unattended Kilo runner
-- **Active task:** BAABUI-003-A — product component inventory and CMS scope
-- **Task status:** READY / documentation and audit stage in progress
+- **Active task:** BAABUI-003-B — media library and asset browser primitives
+- **Task status:** IMPLEMENTED / PR #10 open for owner review; CI green
 - **Execution mode:** Direct repository implementation; Kilo is not used
 - **Paid Kilo Cloud:** Prohibited
 - **Paid model/API:** Prohibited
 - **Target repository:** baabiran/baab-ui
 - **Protected branch:** master
-- **Implementation branch:** `feat/baabui-003-component-inventory-cms-scope`
+- **Implementation branch:** `feat/baabui-003-b-media-library`
 - **Previous task:** BAABUI-002 — COMPLETE
 - **BAABUI-002 PR:** https://github.com/baabiran/baab-ui/pull/8
 - **BAABUI-002 merge commit:** `493110482632f00b1969b41ceb33224a0f6aa99f`
-- **Next action:** Complete the product/component inventory, document implementation order and open a reviewable PR. Do not merge without owner approval.
+- **Next action:** Owner reviews PR #10; browser acceptance follows deployment after approval. Do not merge without owner approval.
 
 ## Verified master baseline
 - Production Playground: https://baabiran.github.io/baab-ui/
 - CI run #127 for BAABUI-002: https://github.com/baabiran/baab-ui/actions/runs/53145044119 — success.
 - GitHub Pages deployment run #7: https://github.com/baabiran/baab-ui/actions/runs/53145044231 — success.
-- PR #8 is merged; no open PRs were present when BAABUI-003 started.
+- PR #8 and PR #9 are merged; BAABUI-003-B is being developed on its own branch.
 - Current master baseline: `493110482632f00b1969b41ceb33224a0f6aa99f`.
 
 ## Operating rules
