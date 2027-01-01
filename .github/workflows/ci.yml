@@ -13,7 +13,34 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: Enforce BAAB public API boundary
+        run: npm run check:public-api -w @baab/ui-core
       - name: Check that the published entry points load in Node
         working-directory: packages/core
         run: node -e "Promise.all(['index','date-picker','data-grid','tree-view'].map(n => import('./dist/' + n + '.js'))).catch(e => { console.error(e); process.exit(1); })"
       - run: npm run build -w baab-ui-playground
+
+      - name: Verify clean consumer install without MUI peer dependencies
+        run: |
+          mkdir -p /tmp/baab-ui-consumer
+          npm pack --workspace @baab/ui-core --pack-destination /tmp/baab-ui-consumer --json > /tmp/baab-ui-pack.json
+          cd /tmp/baab-ui-consumer
+          TARBALL=$(node -p "JSON.parse(require('fs').readFileSync('/tmp/baab-ui-pack.json', 'utf8'))[0].filename")
+          npm init -y
+          npm install --no-audit --no-fund "./$TARBALL" react@18 react-dom@18
+          npm install --save-dev --no-audit --no-fund typescript@^7.1.2 @types/react@^18.3.0 @types/react-dom@^18.0.0
+          cat > consumer.tsx <<'EOF'
+          import { BAABProvider, BaabButton, BaabTextField, createBaabTheme } from "@baab/ui-core";
+          import { BaabDatePicker } from "@baab/ui-core/date-picker";
+          import { BaabDataGrid } from "@baab/ui-core/data-grid";
+          import { BaabTreeView } from "@baab/ui-core/tree-view";
+          export function Consumer() {
+            const theme = createBaabTheme("fa", "rtl");
+            return <BAABProvider><><BaabButton>OK</BaabButton><BaabTextField label="Name" /><BaabDatePicker /><BaabDataGrid rows={[{ id: 1 }]} columns={[{ field: "id" }]} /><BaabTreeView items={[]} /></></BAABProvider>;
+          }
+          EOF
+          cat > tsconfig.json <<'EOF'
+          {"compilerOptions":{"target":"ES2022","module":"ESNext","moduleResolution":"Bundler","jsx":"react-jsx","strict":true,"skipLibCheck":true,"noEmit":true},"include":["consumer.tsx"]}
+          EOF
+          npx tsc --noEmit
+          node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('node_modules/@baab/ui-core/package.json','utf8'));if(Object.keys(p.peerDependencies||{}).some(n=>n.startsWith('@mui/')))throw Error('MUI peer dependency leaked');const c=JSON.parse(fs.readFileSync('package.json','utf8'));if(Object.keys(c.dependencies||{}).some(n=>n.startsWith('@mui/')))throw Error('Consumer must not declare MUI directly');"

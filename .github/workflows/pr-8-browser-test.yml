@@ -1,0 +1,60 @@
+name: PR 8 Browser Tests
+
+on:
+  push:
+    branches:
+      - refactor/baabui-002-public-api-boundary
+    paths:
+      - "apps/playground/**"
+      - "packages/core/**"
+      - "e2e/**"
+      - "playwright.config.ts"
+      - ".github/workflows/pr-8-browser-test.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  browser-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install project dependencies
+        run: npm ci
+      - name: Build PR 8 Playground
+        env:
+          BAAB_BASE_PATH: /baab-ui/pr-8/
+        run: |
+          npm run build
+          npm run build -w baab-ui-playground
+      - name: Prepare isolated preview path
+        run: |
+          mkdir -p browser-preview/baab-ui/pr-8
+          cp -a apps/playground/dist/. browser-preview/baab-ui/pr-8/
+      - name: Install browser test tools
+        run: |
+          npm install --no-save --no-package-lock @playwright/test http-server
+          npx playwright install --with-deps chromium
+      - name: Start static preview server
+        run: |
+          npx http-server browser-preview -p 4173 -c-1 > /tmp/baab-preview.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/baab-ui/pr-8/ > /dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/baab-preview.log
+          exit 1
+      - name: Run Chromium browser tests
+        run: npx playwright test
+      - name: Upload browser screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: baab-ui-pr-8-browser-results
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: warn

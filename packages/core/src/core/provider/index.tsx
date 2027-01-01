@@ -66,7 +66,7 @@ export function BAABProvider({ locale = "fa", children }: BAABProviderProps) {
   return (
     <BaabContext.Provider value={value}>
       <CacheProvider value={cache}>
-        <MuiThemeProvider theme={theme}>
+        <MuiThemeProvider theme={theme as any}>
           <CssBaseline />
           {children}
         </MuiThemeProvider>
