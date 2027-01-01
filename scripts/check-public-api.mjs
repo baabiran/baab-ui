@@ -15,17 +15,18 @@ function walk(dir) {
   });
 }
 
-for (const file of walk(sourceRoot).filter((name) => /\\.tsx?$/.test(name))) {
+for (const file of walk(sourceRoot).filter((name) => name.endsWith(".ts") || name.endsWith(".tsx"))) {
   if (file.startsWith(adapterRoot + path.sep)) continue;
   const source = fs.readFileSync(file, "utf8");
-  if (/(?:from\\s*|import\\s*\\()\\s*["']@mui\\//.test(source)) {
-    failures.push("Direct MUI import outside private adapter: " + path.relative(root, file));
-  }
+  const hasMUIImport = source.includes('from "@mui/') || source.includes("from '@mui/") ||
+    source.includes('import("@mui/') || source.includes("import('@mui/");
+  if (hasMUIImport) failures.push("Direct MUI import outside private adapter: " + path.relative(root, file));
 }
 
-for (const file of walk(distRoot).filter((name) => /\\.d\\.ts$/.test(name))) {
+for (const file of walk(distRoot).filter((name) => name.endsWith(".d.ts"))) {
   const declaration = fs.readFileSync(file, "utf8");
-  if (/@mui\\/|SxProps|SystemProps|Mui[A-Z]/.test(declaration)) {
+  if (declaration.includes("@mui/") || declaration.includes("SxProps") ||
+      declaration.includes("SystemProps") || /Mui[A-Z]/.test(declaration)) {
     failures.push("MUI type leaked into published declaration: " + path.relative(root, file));
   }
 }
@@ -35,7 +36,7 @@ if (Object.keys(core.peerDependencies ?? {}).some((name) => name.startsWith("@mu
   failures.push("MUI packages must not be public peer dependencies.");
 }
 if (failures.length) {
-  console.error(failures.join("\\n"));
+  console.error(failures.join(String.fromCharCode(10)));
   process.exit(1);
 }
 console.log("BAAB public API boundary check passed.");
