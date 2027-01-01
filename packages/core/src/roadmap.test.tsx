@@ -49,6 +49,6 @@ test("badge and loading are localized", () => {
 });
 
 test("fa theme carries the MUI Persian locale", () => {
-  const props = createBaabTheme("fa", "rtl").components?.MuiAlert?.defaultProps;
+  const props = (createBaabTheme("fa", "rtl") as unknown as { components?: { MuiAlert?: { defaultProps?: { closeText?: string } } } }).components?.MuiAlert?.defaultProps;
   expect(props?.closeText).toBeTruthy();
 });

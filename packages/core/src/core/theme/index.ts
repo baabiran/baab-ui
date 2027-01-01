@@ -12,10 +12,7 @@ export interface BaabTheme {
     text: { primary: string; secondary: string };
     divider: string;
   };
-  components?: {
-    MuiAlert?: { defaultProps?: { closeText?: string } };
-    [componentName: string]: unknown;
-  };
+  components?: Record<string, unknown>;
 }
 
 export function createBaabTheme(locale: "fa" | "en", direction: "rtl" | "ltr"): BaabTheme {
