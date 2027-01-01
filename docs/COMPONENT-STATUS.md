@@ -24,22 +24,41 @@ This document distinguishes source implementation from verified behavior and rel
 - The latest green-brand commit `040a0d181f34c7c22ef7f7e48f4e46e9ca920f2a` passed CI and GitHub Pages deployment.
 - Online publication/build success does not constitute owner browser acceptance or full accessibility verification.
 
-## MUI boundary — PR #8 implementation status
+## MUI boundary — merged baseline
 
-The following changes are implemented on the PR branch:
+BAABUI-002 is merged in master at commit `493110482632f00b1969b41ceb33224a0f6aa99f`.
 
-- `packages/core/src/adapters/mui/index.ts` now exports an explicit allowlist rather than the full `@mui/material` surface.
-- MUI Material and MUI X are now private runtime dependencies of BAAB UI; consumers no longer declare them as peer dependencies.
-- Public component props are being converted to BAAB-owned contracts in PR #8; CI declaration checks now enforce that MUI types do not leak.
-- Date picker, data grid and tree view imports have been moved into private adapter files in PR #8.
-- Playground examples no longer use MUI-specific props such as `sx`; they use the BAAB-owned API and standard HTML attributes.
-- PR #8 adds automated source/declaration/peer-dependency checks and a clean consumer install + TypeScript fixture; CI passed on commit `cead2f485a9632e029c9f5b4749bf0b48cd2684c`.
+- MUI Material and MUI X imports are isolated behind private adapter files.
+- Consumer-facing public contracts are BAAB-owned; MUI is not a peer dependency.
+- CI enforces the public API boundary and checks a clean consumer installation.
+- MUI runtime removal remains a BAAB UI 2.0 objective, not a 1.0 release blocker.
 
-**PR #8 implementation:** MUI/MUI X are private runtime implementation dependencies; only allowlisted files under `src/adapters/mui/` import them. Public declarations are scanned and the clean consumer fixture passes without direct MUI declarations. Consumers must not import MUI or encounter MUI-specific public types/props/events.
+## Inventory status — BAABUI-003
 
-**Automated validation:** CI passed on latest PR head `136581513e81c6d3b09b2014f258ee10f54953d7`, including 58 unit tests and the clean consumer install/typecheck. Chromium browser checks also passed for page load, text entry, checkbox interaction, locale switching, RTL/LTR state, AppBar positioning and Dialog open/close.
+The current source inventory below is a source-level baseline, not a claim of behavioral or release readiness.
 
-**Version policy:** Complete removal of MUI from dependencies/source/build/runtime is a version 2.0 objective, not a 1.0 release blocker.
+| Capability group | Current source baseline | Gap / next action | Status |
+|---|---|---|---|
+| Foundation, theme, locale, tokens | Provider, theme, tokens and localization exist | Cross-component locale, theme and responsive audit | Implemented / unverified |
+| Forms | Button, TextField, NumberField, Textarea, Select, Checkbox, RadioGroup, Switch, FormField, Form | Audit PasswordField, multi-select, CheckboxGroup, SearchField, Slider, validation summary and consistent readOnly/required states | Partial |
+| Layout and display | Card, Display, Layout, List, Loading, Progress, Banner, Snackbar | Audit Container/Stack/Grid/Divider/Spacer, Avatar/Badge/Chip/Status, Skeleton, EmptyState, responsive layout | Partial |
+| Navigation and overlays | Tabs, Menu, Stepper, Accordion, Dialog and Tooltip usage | Audit AppLayout, Header, Sidebar/Drawer, Breadcrumbs, Popover, ConfirmDialog, Alert/Toast and keyboard/focus behavior | Partial |
+| Data management | Table, Pagination, Autocomplete, TreeView, DataGrid | Audit column actions, sorting/filtering, selection, empty/error states, export and responsive behavior | Implemented / unverified |
+| Files and media | FileUpload, FileList | Asset browser/media picker, preview, crop/focal point, upload progress and failure/retry states | Partial |
+| AI and conversation | ChatMessage | Conversation list, ChatInput/PromptInput, streaming/typing, source/citation item, retry/copy and empty/error states | Partial |
+| Date/time | DatePicker, TimePicker, DateRangePicker | Verify Jalali/Gregorian parsing, display, serialization, week start and timezone contract | Implemented / unverified |
+| Identity UI patterns | Existing form primitives | Login/Register/Forgot/Reset/OTP composition patterns; identity logic stays outside UI | Not inventoried |
+| Rich Text Editor | None identified in source baseline | BAAB-owned editor API, extensions, paste sanitization, RTL/Persian and safe media insertion | Not implemented |
+| Charts | None identified in source baseline | Accessible data contract, supported chart types, responsive/RTL labels, optional engine | Not implemented |
+| Kanban | None identified in source baseline | Board/column/card, ordering, keyboard move actions and drag/drop | Not implemented |
+| Scheduler | None identified in source baseline | Month/week/day/agenda, timezone, recurring event contract, Jalali/Gregorian | Not implemented |
+| Page Builder primitives | None identified in source baseline | Block registry/canvas, navigator, inspector, preview, reorder and undo/redo | Not implemented |
+
+Status meanings:
+- **Implemented / unverified:** source exists; behavioral, browser or accessibility verification remains.
+- **Partial:** some primitives exist, but required workflows/capabilities are missing or not yet confirmed.
+- **Not implemented:** no implementation identified in the audited baseline.
+- **Release-ready:** only after API, tests, docs, Playground, browser and accessibility gates pass.
 
 ## Required release gates
 
