@@ -53,7 +53,7 @@ function Demo() {
         <BaabLoading size={20} />
       </BaabCard>
       <Workflows />
-      <MediaLibraryDemo />
+      <MediaLibraryDemo fa={fa} />
       <Advanced />
       <BaabDataGrid
         rows={[{ id: 1, name: fa ? "علی" : "Ali", score: 18 }, { id: 2, name: fa ? "سارا" : "Sara", score: 20 }]}
