@@ -34,3 +34,8 @@ The components marked [x] above exist in source; this does not mean they are MUI
 - BAAB ONE, Website and Pharmacy Platform are currently Vue/Quasar. Their workflows inform React component requirements; they are not to be rewritten just to consume BAAB UI.
 - CMS is a planned React consumer and drives the specialist authoring scope.
 - Business rules, persistence, authorization policy, CMS schema/runtime and product-specific workflows do not belong in BAAB UI Core.
+
+
+## Version architecture decision
+- **1.0:** MUI may remain behind a private adapter. Public API, declarations, Playground and consumer setup must be MUI-independent; consumers must not install or import MUI.
+- **2.0:** remove MUI/MUI X completely from runtime and development dependencies, source and build outputs. This migration follows the 1.0 release and must not block it.
