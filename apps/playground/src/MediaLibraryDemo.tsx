@@ -1,0 +1,24 @@
+import { useState } from "react";
+import { BaabAssetBrowser, BaabMediaPicker, type BaabMediaAsset } from "@baab/ui-core";
+
+const demoAssets: BaabMediaAsset[] = [
+  { id: "cover-1", name: "BAAB cover", src: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=640", kind: "image", mimeType: "image/jpeg", alt: "Modern office interior" },
+  { id: "cover-2", name: "Workspace photo", src: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=640", kind: "image", mimeType: "image/jpeg", alt: "Workspace" },
+  { id: "intro-video", name: "Introduction video", src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4", kind: "video", mimeType: "video/mp4" },
+  { id: "brief", name: "Product brief.pdf", src: "#", kind: "document", mimeType: "application/pdf" },
+];
+
+export function MediaLibraryDemo() {
+  const [open, setOpen] = useState(false);
+  const [selected, setSelected] = useState<BaabMediaAsset[]>([]);
+  return <section style={{ display: "grid", gap: 16, marginBlock: 24 }}>
+    <h2>Media library</h2>
+    <p>Search and filter assets, select one or more items, and open a preview. Asset data and storage are supplied by the consuming product.</p>
+    <button type="button" onClick={() => setOpen(true)}>Open media picker</button>
+    <BaabAssetBrowser assets={demoAssets} multiple selectedIds={selected.map((asset) => asset.id)}
+      onSelectionChange={(ids) => setSelected(demoAssets.filter((asset) => ids.includes(asset.id)))} />
+    <p>Selected: {selected.map((asset) => asset.name).join(", ") || "None"}</p>
+    <BaabMediaPicker open={open} onClose={() => setOpen(false)} assets={demoAssets} multiple
+      onConfirm={setSelected} />
+  </section>;
+}
