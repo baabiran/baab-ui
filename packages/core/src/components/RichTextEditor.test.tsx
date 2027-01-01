@@ -13,6 +13,10 @@ describe("sanitizeBaabEditorHTML", () => {
     expect(result).not.toContain("<img");
   });
 
+  it("escapes markup-like plain text instead of interpreting it as HTML", () => {
+    expect(sanitizeBaabEditorHTML("<p>&lt;img src=x onerror=alert(1)&gt;</p>")).toBe("<p>&lt;img src=x onerror=alert(1)&gt;</p>");
+  });
+
   it("keeps safe formatting, links and table structure", () => {
     const result = sanitizeBaabEditorHTML('<h2>Title</h2><a href="https://example.com" target="_blank">Link</a><table><tbody><tr><td>Cell</td></tr></tbody></table>');
     expect(result).toContain("<h2>Title</h2>");
