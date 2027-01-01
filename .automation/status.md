@@ -2,7 +2,7 @@
 
 - **System status:** MANUAL TASK QUEUE — no unattended Kilo runner
 - **Active task:** BAABUI-003-C — Rich Text Editor foundation
-- **Task status:** IMPLEMENTED ON BRANCH — awaiting CI and owner review
+- **Task status:** IMPLEMENTED ON BRANCH — CI green; awaiting owner review
 - **Execution mode:** Direct repository implementation; Kilo is not used
 - **Paid Kilo Cloud:** Prohibited
 - **Paid model/API:** Prohibited
@@ -27,7 +27,7 @@
 - Production Playground: https://baabiran.github.io/baab-ui/
 - BAABUI-003-B PR #10 merged; CI run #147 passed.
 - BAABUI-003-C is isolated on its own branch; master has not been changed.
-- Browser visual and assistive-technology verification are not claimed.
+- CI run #173 passed npm ci, typecheck, tests, package build, API boundary, entry-point smoke imports, Playground build and clean consumer install. Browser visual and assistive-technology verification are not claimed.
 
 ## Operating rules
 - The task queue is a planning and reporting source only; no unattended runner is active.
