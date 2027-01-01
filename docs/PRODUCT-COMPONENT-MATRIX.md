@@ -96,7 +96,7 @@ The inventory is broader than the first Phase 2 inventory, but does **not** yet 
 
 ## 5. MUI boundary audit — baseline findings
 
-The desired 1.0 contract is **MUI-independent public API and consumer experience**, with MUI allowed only behind a private, replaceable adapter during the current implementation stage. This is not a claim that the current runtime has zero MUI dependency. Full removal of MUI runtime code is a separate architectural migration and must not be confused with public API isolation.
+The product owner has confirmed the version strategy: **1.0 keeps MUI/MUI X as a private internal implementation engine; 2.0 targets complete removal of MUI runtime and development dependencies.** For 1.0, the public API and consumer experience must be fully BAAB-owned: consumers must not install, import, type against or configure MUI. MUI is permitted only behind a narrow, replaceable private adapter. This is an explicit staged decision, not an accidental limitation.
 
 Observed from the current repository:
 1. `packages/core/src/adapters/mui/index.ts` re-exports all of `@mui/material`; this is an internal adapter boundary, but it is very broad.
@@ -111,7 +111,7 @@ Observed from the current repository:
 - Public declaration scan: generated `dist/**/*.d.ts` must not expose `@mui/*`, MUI namespaces, MUI component prop types or MUI-specific callback signatures.
 - Public source scan: only allowlisted private adapter files may import `@mui/*`; MUI X direct imports from components are forbidden.
 - Consumer fixture: a clean React + TypeScript app imports and uses BAAB components without importing MUI or referring to MUI types/props.
-- Package contract: consumer-facing peer dependencies must not require `@mui/*`; internal runtime dependencies must be packaged/installed by BAAB if the adapter still uses MUI.
+- Package contract: consumer-facing peer dependencies must not require `@mui/*`; runtime dependencies required by the private adapter must be managed by BAAB UI itself.
 - Playground scan: no direct MUI imports, `sx`, `InputProps`, `slotProps` or other MUI-only contracts in demo code.
 - Adapter allowlist test: only explicitly listed internal adapter modules may reference MUI.
 - Fail CI on any boundary violation; do not suppress failures with broad exclusions.
@@ -134,4 +134,4 @@ BAAB UI 1.0 is not complete until:
 - Product-specific CRM/ERP/HR/pharmacy workflows and persistence.
 - Marketplace, third-party extension marketplace and large commercial template catalogue.
 - Full rewrite of existing Vue/Quasar products.
-- Guaranteed zero-MUI runtime implementation, unless separately approved as a scope change; 1.0 requires a MUI-free public API and replaceable private adapter.
+- Zero-MUI runtime implementation is explicitly deferred to BAAB UI 2.0; 1.0 requires a MUI-free public API/consumer experience and a private replaceable adapter.
